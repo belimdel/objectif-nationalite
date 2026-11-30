@@ -543,6 +543,7 @@ const dueList=()=>ALL.filter(q=>L[q.id]&&L[q.id][1]<=Date.now());
 function newList(n){const per=TK.map(t=>shuffle(ofT(t).filter(q=>!L[q.id])));const out=[];let k=0;while(out.length<n&&per.some(p=>p.length)){const p=per[k%per.length];if(p.length)out.push(p.shift());k++}return out}
 function addHist(m,t,s,n){HIST.unshift({d:Date.now(),m,t,s,n});HIST=HIST.slice(0,40);store.set("hist",HIST)}
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=.92;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("fr"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const canSpeak=(()=>{try{return "speechSynthesis" in window}catch(e){return false}})();
 function ring(p){const r=26,c=2*Math.PI*r;return `<svg viewBox="0 0 64 64" class="ring" aria-hidden="true"><circle cx="32" cy="32" r="${r}" class="rb"/><circle cx="32" cy="32" r="${r}" class="rf" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">${Math.round(p*100)}%</text></svg>`}
 const stopT=()=>{if(TIMER){clearInterval(TIMER);TIMER=null}try{speechSynthesis.cancel()}catch(e){}};
@@ -755,13 +756,13 @@ function progres(){
   ${HIST.length?`<h3 style="margin:14px 0 6px">Dernières activités</h3><table><tbody>${HIST.slice(0,10).map(h=>`<tr><td>${new Date(h.d).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</td><td>${esc(h.m)} · ${esc(h.t||"")}</td><td class="n">${h.s}/${h.n}</td></tr>`).join("")}</tbody></table>`:""}</section>
   <section class="card"><h2>Sauvegarder mes données</h2>
   <p class="note">Votre progression, vos réponses préparées et vos repères sont enregistrés uniquement sur ce téléphone. Faites une sauvegarde de temps en temps, ou pour passer sur un autre appareil.</p>
-  <div class="row"><button class="btn" id="bk-dl">Télécharger la sauvegarde</button><button class="btn ghost" id="bk-cp">Copier le code</button></div>
+  <div class="row">${framed?"":`<button class="btn" id="bk-dl">Télécharger la sauvegarde</button>`}<button class="btn ghost" id="bk-cp">Copier le code</button></div>
   <label for="bk-file">Restaurer : choisir un fichier de sauvegarde</label><input type="file" id="bk-file" accept="application/json,.json">
   <label for="bk-in">… ou coller le code de sauvegarde</label><textarea id="bk-in" placeholder="Collez ici le code copié"></textarea>
   <button class="btn ghost" id="bk-rs" style="margin-top:8px">Restaurer</button><p class="saved" id="bk-msg"></p></section>
   <section class="card"><h2>Recommencer à zéro</h2><p class="note">Efface la progression, l’historique, vos réponses préparées et vos repères sur cet appareil.</p><button class="btn ghost" id="rst">Tout effacer</button></section>`;
   const msg=t=>{document.getElementById("bk-msg").textContent=t};
-  document.getElementById("bk-dl").onclick=()=>{try{const blob=new Blob([backupJSON()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="objectif-nationalite-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();msg("Sauvegarde téléchargée")}catch(e){msg("Téléchargement impossible ici : utilisez « Copier le code »")}};
+  const dl=document.getElementById("bk-dl");if(dl)dl.onclick=()=>{try{const blob=new Blob([backupJSON()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="objectif-nationalite-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();msg("Sauvegarde téléchargée")}catch(e){msg("Téléchargement impossible ici : utilisez « Copier le code »")}};
   document.getElementById("bk-cp").onclick=()=>{try{navigator.clipboard.writeText(backupJSON()).then(()=>msg("Code copié : collez-le dans une note ou un e-mail"),()=>msg("Copie refusée par le navigateur"))}catch(e){msg("Copie impossible ici")}};
   document.getElementById("bk-file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{document.getElementById("bk-in").value=t;msg("Fichier chargé : appuyez sur Restaurer")})};
   document.getElementById("bk-rs").onclick=()=>{const t=document.getElementById("bk-in").value.trim();if(!t){msg("Rien à restaurer");return}if(restoreJSON(t)){progres();document.getElementById("bk-msg").textContent="Données restaurées"}else msg("Code de sauvegarde invalide")};
@@ -793,7 +794,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-back]");if(!b)r
 window.addEventListener("hashchange",route);
 try{if(canSpeak)speechSynthesis.getVoices()}catch(e){}
 /* Hors ligne + stockage durable (uniquement quand l’app est hébergée sur son propre site) */
-try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!framed)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 route();
 }
