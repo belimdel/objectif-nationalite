@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Objectif nationalité</title>
+<meta name="description" content="Préparer l’examen civique et l’entretien de naturalisation en préfecture.">
+<meta name="theme-color" content="#000091">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nationalité">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, bienveillant, sérieux comme une convocation mais encourageant
+   IDEA: un livret de révision républicain, onglets d’un carnet officiel
+   PICTURE: la séance du jour et les anneaux de maîtrise par thème
+   COLOUR/TYPE: bleu République, blanc, rouge Marianne en accent ; Outfit + Atkinson Hyperlegible
+   LAYOUT: colonne unique 760px, barre d’onglets fixe en bas */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6fb,#090b22);--card:light-dark(#ffffff,#12153a);--ink:light-dark(#121433,#eceefe);
+--muted:light-dark(#555a7c,#a9adcf);--line:light-dark(#dde0ef,#272c5e);--blue:light-dark(#000091,#9fa9ff);
+--blue-bg:light-dark(#e8eaff,#1a1f52);--red:light-dark(#d0000e,#ff6b72);--ok:light-dark(#127438,#56d68f);
+--ok-bg:light-dark(#e3f5ea,#0f3322);--ko-bg:light-dark(#fde8e9,#3a1218);--warn:light-dark(#8a5300,#ffc266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,44px);font-weight:700}h2{font-size:24px;font-weight:600;margin-bottom:12px}h3{font-size:19px;font-weight:600}
+p{margin:0 0 10px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{background:var(--blue);color:#fff;padding:14px 0 12px}
+:root .top{background:light-dark(#000091,#11165a)}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.flag{display:flex;height:18px;border-radius:3px;overflow:hidden;flex:none;box-shadow:0 0 0 1px #ffffff55}
+.flag i{width:9px;display:block}.flag i:nth-child(1){background:#2a3cff}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#e1000f}
+.brand{font-family:Outfit,sans-serif;font-weight:600;font-size:18px}
+.brand small{display:block;font:13px/1.2 "Atkinson Hyperlegible",sans-serif;opacity:.8}
+main{padding:18px 0 10px}
+section{margin:0 0 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hero{background:var(--blue);color:#fff;border:0;border-radius:20px;padding:24px 20px;position:relative;overflow:hidden}
+:root .hero{background:light-dark(#000091,#1a1f6b)}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:28px solid #ffffff14}
+.hero p{opacity:.92}
+.kick{font-size:14px;opacity:.85;margin-bottom:6px}
+.btn{appearance:none;border:0;border-radius:12px;min-height:46px;padding:10px 18px;font:700 16px/1.2 "Atkinson Hyperlegible",sans-serif;cursor:pointer;background:var(--blue);color:light-dark(#fff,#090b22);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.light{background:#fff;color:#000091}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.red{background:var(--red);color:#fff}
+.btn.wide{width:100%}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.rings{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rtile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;text-decoration:none;color:inherit;display:block}
+.rtile span{display:block;font-size:14px;line-height:1.25;margin-top:4px}
+.ring{width:64px;height:64px}.ring .rb{fill:none;stroke:var(--line);stroke-width:7}.ring .rf{fill:none;stroke:var(--blue);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring text{font:700 14px Outfit,sans-serif;fill:var(--ink)}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;width:100%}
+.tile b{font-family:Outfit,sans-serif;font-size:18px;font-weight:600;color:var(--blue)}
+.tile small{color:var(--muted);font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 16px 46px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font:700 16px/32px Outfit,sans-serif;text-align:center}
+.steps li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li.me::before{background:var(--red);color:#fff}
+.steps b{display:block}.steps span{color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer;min-height:42px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#090b22)}
+.fiche h3{margin:20px 0 8px;color:var(--blue)}
+.fiche ul{margin:0;padding-left:20px}.fiche li{margin-bottom:6px}
+.memo{background:var(--blue-bg);border-radius:14px;padding:14px 16px;margin-top:18px}
+.memo b{color:var(--blue)}
+.back{background:none;border:0;color:var(--blue);font:700 16px "Atkinson Hyperlegible",sans-serif;padding:8px 0;cursor:pointer;min-height:44px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:15px;margin-bottom:10px}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}.prog i{display:block;height:100%;background:var(--red)}
+.qtext{font:600 22px/1.3 Outfit,sans-serif;margin-bottom:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blue-bg);color:var(--blue)}
+.tag.s{background:light-dark(#fff1e0,#3a2810);color:var(--warn)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font:17px/1.35 "Atkinson Hyperlegible",sans-serif;color:var(--ink);cursor:pointer;min-height:52px}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:var(--blue-bg)}
+.opt.good{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--red);background:var(--ko-bg)}
+.expl{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--blue-bg)}
+.expl b{display:block;margin-bottom:4px}
+.expl.good b{color:var(--ok)}.expl.bad b{color:var(--red)}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center}
+.ans{font:700 21px/1.3 Outfit,sans-serif;color:var(--ok);margin:10px 0}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.grades .btn{padding:10px 6px;font-size:15px}
+.timer{font:700 18px Outfit,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.big{font:700 clamp(44px,12vw,64px)/1 Outfit,sans-serif;color:var(--blue)}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:16px 18px;margin-bottom:14px}
+.bubble .who{font-size:14px;color:var(--muted);margin-bottom:4px}
+.bubble .say{font:600 21px/1.3 Outfit,sans-serif}
+.hidden-q{filter:blur(7px);user-select:none}
+.chrono{font:700 40px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.chrono.okz{color:var(--ok)}.chrono.long{color:var(--red)}
+.att ul{margin:6px 0 10px;padding-left:20px}
+.ex{border-left:4px solid var(--blue);padding:4px 0 4px 12px;margin:8px 0;font-style:italic}
+.avoid{color:var(--red);font-size:15px}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.q summary{padding:14px 16px;cursor:pointer;font-weight:700;list-style:none;display:flex;gap:10px;justify-content:space-between}
+details.q summary::after{content:"+";font:700 22px/1 Outfit;color:var(--blue)}
+details.q[open] summary::after{content:"−"}
+details.q .in{padding:0 16px 16px}
+textarea,input[type=text]{width:100%;font:16px/1.45 "Atkinson Hyperlegible",sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label{font-weight:700;font-size:15px;display:block;margin:10px 0 4px}
+.saved{font-size:13px;color:var(--ok);height:18px}
+.switch{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;margin:12px 0}
+.switch input{width:22px;height:22px;accent-color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res{text-align:center;padding:26px 18px}
+.pass{color:var(--ok)}.fail{color:var(--red)}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:700;min-height:60px}
+.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:var(--blue)}
+.tabs a.on svg{stroke:var(--red)}
+.mistakes li{margin-bottom:10px}
+.mistakes small{display:block;color:var(--ok)}
+@media(max-width:420px){.qtext{font-size:20px}.rings{gap:8px}.ring{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.ring .rf{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><div class="brand">Objectif nationalité<small>Examen civique et entretien en préfecture</small></div></div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<nav class="tabs" aria-label="Navigation">
+<a href="#accueil" data-r="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="#cours" data-r="cours"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Cours</a>
+<a href="#reviser" data-r="reviser"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Réviser</a>
+<a href="#entretien" data-r="entretien"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Entretien</a>
+<a href="#progres" data-r="progres"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progrès</a>
+</nav>
+<script>
+{
+/* ================= DONNÉES ================= */
+const TH={P:{n:"Principes et valeurs",s:"Devise, symboles, laïcité"},I:{n:"Institutions",s:"Président, Parlement, élections, Europe"},D:{n:"Droits et devoirs",s:"Libertés, obligations, citoyenneté"},H:{n:"Histoire, géo, culture",s:"Dates, territoires, patrimoine"},V:{n:"Vivre en France",s:"Santé, travail, école, famille"},E:{n:"Entretien oral",s:"Parcours, motivation, valeurs"}};
+const TK=["P","I","D","H","V"];
+
+/* [thème, question, bonne réponse, faux1, faux2, faux3, explication] */
+const RAW=[
+["P","Quelle est la devise de la République française ?","Liberté, Égalité, Fraternité","Travail, Famille, Patrie","Unité, Travail, Progrès","Liberté, Justice, Paix","Inscrite à l’article 2 de la Constitution. Piège : « Travail, Famille, Patrie » était la devise du régime de Vichy (1940-1944)."],
+["P","Quels symboles sont inscrits dans la Constitution ?","Le drapeau tricolore, la Marseillaise et la devise","Le coq, la tour Eiffel et le béret","Le lys, la couronne et l’épée","L’euro, le TGV et la baguette","Article 2 : l’emblème bleu, blanc, rouge, l’hymne, la devise et le principe « gouvernement du peuple, par le peuple et pour le peuple ». Marianne et le 14 juillet sont aussi des symboles de la République."],
+["P","Quelles sont les couleurs du drapeau, en partant du mât ?","Bleu, blanc, rouge","Rouge, blanc, bleu","Blanc, bleu, rouge","Bleu, rouge, blanc","Le bleu et le rouge sont les couleurs de Paris, le blanc celle de la royauté : le drapeau unit Paris et la nation depuis la Révolution."],
+["P","Quel est l’hymne national de la France ?","La Marseillaise","L’Internationale","Le Chant du départ","L’Ode à la joie","L’Ode à la joie est l’hymne de l’Union européenne."],
+["P","Comment commence la Marseillaise ?","« Allons enfants de la Patrie, le jour de gloire est arrivé »","« Debout, les damnés de la terre »","« Ô Canada, terre de nos aïeux »","« Que la paix soit avec vous »","Retenez aussi le refrain : « Aux armes, citoyens, formez vos bataillons ! Marchons, marchons ! »"],
+["P","Qui a écrit la Marseillaise ?","Rouget de Lisle, en 1792","Victor Hugo, en 1830","Napoléon Ier, en 1804","Jean Jaurès, en 1905","Composée à Strasbourg pour l’armée du Rhin, elle fut chantée par les volontaires marseillais montant à Paris, d’où son nom."],
+["P","Que porte Marianne sur la tête ?","Un bonnet phrygien","Une couronne","Un casque romain","Un béret","Le bonnet phrygien, porté par les esclaves affranchis dans l’Antiquité, symbolise la liberté."],
+["P","Où peut-on voir Marianne ?","Sur les timbres, les pièces et dans les mairies","Uniquement au musée du Louvre","Sur le drapeau tricolore","Sur les billets européens","Son buste est présent dans chaque mairie ; son visage figure sur les timbres, certaines pièces et les documents officiels."],
+["P","Lequel de ces prénoms évoque un symbole de la République ?","Marianne","Jeanne","Joséphine","Clémentine","Marianne est l’allégorie de la République."],
+["P","Que commémore la fête nationale du 14 juillet ?","La prise de la Bastille (1789) et la fête de la Fédération (1790)","La fin de la Seconde Guerre mondiale","L’armistice de 1918","La naissance de Napoléon","Le 8 mai = victoire de 1945 ; le 11 novembre = armistice de 1918. Question classique d’entretien."],
+["P","Quel symbole voit-on sur le maillot de l’équipe de France de football ?","Le coq","Marianne","La fleur de lys","La tour Eiffel","Le coq gaulois est un emblème populaire et sportif, mais pas un symbole inscrit dans la Constitution."],
+["P","Que signifie « Fraternité » dans la devise ?","La solidarité et l’entraide entre tous","L’obligation d’avoir des frères et sœurs","L’appartenance à une même religion","Le respect des aînés uniquement","Elle se traduit par la Sécurité sociale, les aides, le bénévolat, le secours aux personnes."],
+["P","Que signifie « Égalité » dans la devise ?","Tous les citoyens sont égaux devant la loi","Tout le monde gagne le même salaire","Les hommes ont plus de droits","Seuls les Français de naissance ont des droits","Article 1er de la Constitution : égalité devant la loi sans distinction d’origine, de race ou de religion."],
+["P","Selon la Constitution, la France est une République…","indivisible, laïque, démocratique et sociale","fédérale, religieuse et libérale","royale, chrétienne et unie","centrale, militaire et populaire","Article 1er de la Constitution de 1958 : à connaître par cœur."],
+["P","Où voit-on la devise de la République ?","Sur la façade des mairies et des écoles","Sur les églises","Sur les plaques d’immatriculation","Uniquement dans la Constitution","Sur les frontons des bâtiments publics, les pièces de monnaie et les timbres."],
+["P","Peut-on brûler publiquement un drapeau français ?","Non, c’est puni par la loi","Oui, c’est la liberté d’expression","Oui, mais seulement le 14 juillet","Oui, si on est français","L’outrage au drapeau tricolore est sanctionné par une amende, plus lourde s’il a lieu lors d’une manifestation."],
+["P","Qu’est-ce que la laïcité ?","La séparation des religions et de l’État, qui garantit la liberté de croire ou de ne pas croire","L’interdiction de toutes les religions","L’obligation d’être athée","Une religion d’État","L’État est neutre ; chacun est libre de pratiquer une religion ou aucune, dans le respect de l’ordre public."],
+["P","En quelle année a été votée la loi de séparation des Églises et de l’État ?","1905","1789","1945","1958","Loi du 9 décembre 1905 : texte fondateur de la laïcité."],
+["P","Que dit la loi de 1905 ?","La République garantit le libre exercice des cultes et ne reconnaît, ne salarie ni ne subventionne aucun culte","La France a une religion officielle","Les religions sont interdites en public","L’État paie les prêtres et les imams","Exception à connaître : en Alsace-Moselle, un régime local (le Concordat) s’applique encore."],
+["P","Quel jour célèbre-t-on la laïcité en France ?","Le 9 décembre","Le 14 juillet","Le 1er mai","Le 11 novembre","Anniversaire de la loi du 9 décembre 1905."],
+["P","Que signifie la neutralité de l’État ?","L’État ne favorise ni ne défavorise aucune religion","L’État interdit les religions","L’État choisit une religion pour tous","L’État ne s’occupe pas de l’école","Conséquence : les agents publics ne doivent pas manifester leur religion dans leur travail."],
+["P","Qui doit respecter la neutralité religieuse dans les services publics ?","Les agents publics (fonctionnaires, employés de mairie…)","Tous les usagers","Seulement les enfants","Personne","Les usagers restent libres de porter un signe religieux, sauf les élèves de l’école publique."],
+["P","Un usager peut-il porter un signe religieux à la mairie ?","Oui, la neutralité s’impose aux agents, pas aux usagers","Non, jamais","Seulement s’il est français","Seulement le dimanche","Seule limite : dissimuler son visage est interdit dans tout l’espace public (loi de 2010)."],
+["P","Quel signe religieux un élève peut-il porter à l’école publique ?","Un signe discret, comme une petite médaille","Un voile","Une grande croix apparente","Une kippa","Loi de 2004 : les signes religieux ostensibles sont interdits à l’école, au collège et au lycée publics."],
+["P","À quoi sert la charte de la laïcité à l’école ?","À expliquer aux élèves les règles et le sens de la laïcité","À interdire les fêtes religieuses en famille","À choisir la religion des élèves","À noter les élèves","Affichée dans les écoles publiques depuis 2013."],
+["P","Une personne peut-elle changer de religion en France ?","Oui, c’est la liberté de conscience","Non, c’est interdit","Seulement avec l’accord de sa famille","Seulement avec l’accord du maire","On peut aussi n’avoir aucune religion, ou quitter la sienne."],
+["P","Une personne déclare ne croire en aucun dieu. On dit qu’elle est…","athée","laïque","croyante","pratiquante","L’agnostique, lui, pense qu’on ne peut pas savoir si Dieu existe. « Laïque » qualifie l’État, pas une croyance."],
+["P","Quel mot désigne la haine ou les préjugés contre les Juifs ?","L’antisémitisme","La xénophobie","L’homophobie","Le sexisme","Comme le racisme, l’antisémitisme est puni quand il s’exprime par des injures, des discriminations ou des violences."],
+["P","Que peut financer l’État en matière religieuse ?","L’entretien des églises construites avant 1905, qui appartiennent aux communes","Le salaire des prêtres et des imams","La construction de nouvelles mosquées","Les pèlerinages","Les lieux de culte antérieurs à 1905 sont devenus propriété publique ; leur entretien revient donc aux communes ou à l’État."],
+["P","Lors d’un entretien d’embauche, que peut-on demander au candidat ?","Son expérience et ses compétences","Sa religion","S’il veut avoir des enfants","Ses origines","Toute discrimination à l’embauche (religion, origine, sexe, grossesse…) est un délit."],
+["P","Déclarer ses revenus aux services fiscaux est…","obligatoire chaque année","facultatif","obligatoire seulement pour les riches","réservé aux Français","Même avec de faibles revenus, la déclaration est obligatoire."],
+["P","À quoi servent les impôts ?","À financer les services publics : écoles, hôpitaux, routes, police…","À enrichir le Président","À financer les partis politiques uniquement","À rien de précis","Contribuer selon ses moyens est un principe de la Déclaration de 1789 (article 13)."],
+["P","Qu’est-ce que la liberté d’association ?","Le droit de créer une association ou d’y adhérer librement","L’obligation d’adhérer à un syndicat","Le droit de se marier","L’interdiction des clubs","Garantie par la loi du 1er juillet 1901."],
+["P","Sur les réseaux sociaux, la liberté d’expression est…","garantie mais encadrée par la loi","totale, on peut tout dire","interdite","réservée aux journalistes","L’injure, la diffamation, l’incitation à la haine et le harcèlement en ligne sont punis."],
+["P","Quand la Sécurité sociale a-t-elle été créée ?","En 1945","En 1789","En 1905","En 1981","Créée à la Libération (ordonnances d’octobre 1945), elle incarne la solidarité."],
+["P","Quel principe de la République figure à l’article 2 de la Constitution ?","Gouvernement du peuple, par le peuple et pour le peuple","Un roi, une loi, une foi","L’État, c’est moi","Diviser pour régner","C’est la définition de la démocratie."],
+
+["I","Comment est élu le président de la République ?","Au suffrage universel direct, par tous les électeurs","Par les députés","Par le Premier ministre","Par les maires","Depuis le référendum de 1962. Première élection directe : 1965."],
+["I","Quelle est la durée du mandat du président de la République ?","5 ans","7 ans","4 ans","6 ans","Le quinquennat existe depuis le référendum de 2000 (avant : 7 ans). Deux mandats consécutifs au maximum."],
+["I","Quel est le rôle du président de la République ?","Il veille au respect de la Constitution, nomme le Premier ministre et est le chef des armées","Il vote les lois","Il juge les criminels","Il dirige la mairie de Paris","Il peut aussi dissoudre l’Assemblée nationale et soumettre un texte au référendum."],
+["I","Comment est désigné le Premier ministre ?","Il est nommé par le président de la République","Il est élu par le peuple","Il est élu par les sénateurs","Il est tiré au sort","Le gouvernement est responsable devant l’Assemblée nationale, qui peut le renverser (motion de censure)."],
+["I","Qui dirige l’action du gouvernement ?","Le Premier ministre","Le président du Sénat","Le maire de Paris","Le Conseil constitutionnel","Article 21 de la Constitution."],
+["I","Qui vote les lois ?","Le Parlement : l’Assemblée nationale et le Sénat","Le président de la République seul","Les préfets","Les juges","Le Parlement vote aussi le budget et contrôle le gouvernement."],
+["I","Comment sont désignés les députés ?","Élus au suffrage universel direct, lors des élections législatives","Nommés par le Président","Élus par les maires","Choisis par les partis","Ils sont 577 et siègent à l’Assemblée nationale (Palais Bourbon)."],
+["I","Quelle est la durée du mandat des députés ?","5 ans","6 ans","7 ans","3 ans","Sauf dissolution de l’Assemblée par le Président, qui provoque des élections anticipées (comme en 2024)."],
+["I","Quelle est la durée du mandat des sénateurs ?","6 ans","5 ans","9 ans","4 ans","348 sénateurs élus au suffrage indirect par des « grands électeurs » (surtout des élus locaux), renouvelés par moitié tous les 3 ans."],
+["I","Quels sont les trois pouvoirs séparés ?","Législatif, exécutif et judiciaire","Militaire, religieux et civil","National, régional et local","Présidentiel, ministériel et municipal","Législatif = faire les lois ; exécutif = les appliquer ; judiciaire = juger. Idée de Montesquieu."],
+["I","Qu’est-ce que l’État de droit ?","Un État où tout le monde, y compris l’État, doit respecter la loi","Un État où le chef décide de tout","Un État sans police","Un État religieux","Les décisions de l’administration peuvent être contestées devant un juge."],
+["I","À qui appartient la souveraineté nationale ?","Au peuple","Au président de la République","Au gouvernement","À l’armée","Article 3 : le peuple l’exerce par ses représentants élus et par le référendum."],
+["I","Qui remplace le président de la République en cas de décès ou de démission ?","Le président du Sénat","Le Premier ministre","Le président de l’Assemblée nationale","Le plus âgé des ministres","Il assure l’intérim jusqu’à une nouvelle élection."],
+["I","Quel est le rôle du Conseil constitutionnel ?","Vérifier que les lois respectent la Constitution","Voter le budget","Juger les crimes","Nommer les préfets","Il contrôle aussi la régularité des élections nationales."],
+["I","Comment peut-on modifier la Constitution ?","Par un vote du Parlement, puis un référendum ou un vote du Congrès","Par une décision du Président seul","Par un arrêté du maire","On ne peut jamais la modifier","Article 89. Le Congrès réunit députés et sénateurs à Versailles (majorité des 3/5). Exemple : l’IVG inscrite dans la Constitution en 2024."],
+["I","À quel âge peut-on voter en France ?","18 ans","16 ans","21 ans","25 ans","Il faut être français, majeur, inscrit sur les listes électorales et jouir de ses droits civiques."],
+["I","Voter est-il obligatoire en France ?","Non, c’est un droit et un devoir civique, pas une obligation","Oui, sous peine d’amende","Oui, seulement pour la présidentielle","Seulement pour les fonctionnaires","Voter reste un devoir moral. On peut voter blanc."],
+["I","L’inscription sur les listes électorales est…","obligatoire selon la loi","interdite aux naturalisés","payante","réservée aux propriétaires","Les personnes qui deviennent françaises sont en principe inscrites d’office : vérifiez sur service-public.fr."],
+["I","Une personne sans internet veut s’inscrire sur les listes électorales. Où va-t-elle ?","À la mairie","À la préfecture de région","À la poste","Au tribunal","On peut aussi s’inscrire en ligne sur service-public.fr."],
+["I","Que faut-il pour être candidat à l’élection présidentielle ?","Être français, avoir 18 ans et réunir 500 parrainages d’élus","Être né en France et avoir 40 ans","Être député depuis 10 ans","Être membre d’un parti","Les parrainages (signatures de maires, parlementaires…) évitent les candidatures fantaisistes."],
+["I","Qui élit-on lors des élections municipales ?","Les conseillers municipaux","Le préfet","Les députés","Le Président","Les conseillers municipaux élisent ensuite le maire. Les citoyens européens peuvent aussi voter aux municipales."],
+["I","Comment est désigné le maire ?","Il est élu par le conseil municipal","Il est nommé par le préfet","Il est élu directement par les habitants","Il est nommé par le Président","Les habitants élisent le conseil municipal, qui élit le maire parmi ses membres."],
+["I","Quelle est la durée du mandat du maire et du conseil municipal ?","6 ans","5 ans","4 ans","7 ans","Dernières élections municipales : mars 2026."],
+["I","Quelles sont les fonctions du maire ?","Il gère la commune, célèbre les mariages et tient l’état civil","Il vote les lois","Il juge les délits","Il commande l’armée","Le maire est aussi agent de l’État et officier de police judiciaire."],
+["I","Qui élit-on lors des élections législatives ?","Les députés","Les sénateurs","Les maires","Les conseillers régionaux","Législatives → pouvoir législatif → les députés."],
+["I","Parmi ces autorités, laquelle est élue ?","Le maire","Le préfet","Le recteur","Le juge","Le préfet et le recteur sont nommés ; les juges sont des magistrats recrutés par concours."],
+["I","Qui représente l’État dans un département ?","Le préfet","Le maire","Le président du conseil départemental","Le député","C’est la préfecture qui instruit votre dossier et mène l’entretien."],
+["I","Comment est organisé le découpage administratif de la France ?","En communes, départements et régions","En États fédérés","En cantons uniquement","En provinces royales","Ce sont les collectivités territoriales, chacune avec ses élus et ses compétences."],
+["I","Combien y a-t-il de départements en France ?","101","95","13","577","96 en métropole et 5 en outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte)."],
+["I","Qui gère les collèges publics ?","Le département","La commune","La région","L’Union européenne","Astuce : Commune = écoles, Département = collèges, Région = lycées."],
+["I","Qui gère les écoles maternelles et primaires publiques ?","La commune","Le département","La région","Le préfet","Les enseignants, eux, sont payés par l’État."],
+["I","Quelle collectivité est responsable des transports régionaux (TER) ?","La région","La commune","Le département","L’Union européenne","La région gère aussi les lycées et le développement économique."],
+["I","Quel est le rôle du Défenseur des droits ?","Défendre les personnes face aux administrations et aux discriminations","Défendre les accusés au tribunal","Commander la police","Rédiger les lois","Saisine gratuite. Il défend aussi les droits des enfants."],
+["I","Qui sanctionne l’auteur d’un vol ?","La justice (un tribunal)","La victime elle-même","Le maire","Les voisins","Se faire justice soi-même est interdit."],
+["I","A-t-on le droit de ne pas respecter une loi qu’on trouve injuste ?","Non, mais on peut la contester par des moyens légaux","Oui, si elle est injuste","Oui, si sa religion l’interdit","Oui, si on n’a pas voté pour","Moyens légaux : voter, manifester, pétition, recours en justice, engagement associatif ou politique."],
+["I","Peut-on adhérer à un parti politique en France ?","Oui, librement","Non, c’est interdit","Seulement les fonctionnaires","Seulement après 30 ans","Le pluralisme politique est garanti par l’article 4 de la Constitution."],
+["I","En quelle année la citoyenneté européenne a-t-elle été créée ?","1992","1957","2002","1945","Par le traité de Maastricht. Elle permet de voter aux élections municipales et européennes dans son pays de résidence."],
+["I","Quel État a rejoint l’Union européenne en dernier, en 2013 ?","La Croatie","La Pologne","La Turquie","La Suisse","La Suisse et la Norvège ne sont pas membres de l’UE."],
+["I","Quelle est la devise de l’Union européenne ?","Unie dans la diversité","Liberté, Égalité, Fraternité","L’union fait la force","Paix et prospérité","Ne la confondez pas avec la devise de la France."],
+["I","Quel est l’hymne de l’Union européenne ?","L’Ode à la joie, de Beethoven","La Marseillaise","Le Boléro de Ravel","Les Quatre Saisons de Vivaldi","Extrait de la 9e symphonie de Beethoven."],
+["I","Quand célèbre-t-on la journée de l’Europe ?","Le 9 mai","Le 14 juillet","Le 1er janvier","Le 8 mai","En souvenir de la déclaration de Robert Schuman, le 9 mai 1950."],
+["I","Où siège le Parlement européen ?","À Strasbourg","À Paris","À Berlin","À Rome","Commission européenne : Bruxelles. Banque centrale européenne : Francfort."],
+["I","Où siège la Commission européenne ?","À Bruxelles","À Strasbourg","À Luxembourg","À Genève","Strasbourg = Parlement ; Francfort = BCE."],
+["I","Où siège la Banque centrale européenne ?","À Francfort","À Paris","À Bruxelles","À Madrid","Elle gère l’euro."],
+["I","Qui élit les députés européens ?","Les citoyens de l’Union européenne, au suffrage universel direct","Les gouvernements","Les parlements nationaux","La Commission","Élections tous les 5 ans (dernières : 2024)."],
+["I","Combien d’États compte l’Union européenne ?","27","28","15","35","Depuis le départ du Royaume-Uni, effectif en 2020."],
+["I","Quel État a quitté l’Union européenne en 2020 ?","Le Royaume-Uni","La Grèce","La Suisse","L’Irlande","C’est le « Brexit »."],
+["I","En quelle année a été signé le traité de Maastricht ?","1992","1957","1999","2007","Il fonde l’Union européenne (entrée en vigueur en 1993)."],
+["I","De quoi est composé le drapeau européen ?","D’un cercle de 12 étoiles dorées sur fond bleu","De 27 étoiles","Des couleurs de chaque pays","D’une couronne d’olivier","Le nombre 12 symbolise l’unité ; il ne change pas avec le nombre d’États."],
+["I","Qui est le président de la République en 2026 ?","Emmanuel Macron","François Hollande","Nicolas Sarkozy","Jacques Chirac","Élu en 2017, réélu en 2022. Prochaine élection présidentielle : 2027. Vérifiez juste avant votre entretien."],
+["I","Qui est Premier ministre (situation au 30 novembre 2026) ?","Sébastien Lecornu","Édouard Philippe","Gabriel Attal","Jean Castex","Le Premier ministre peut changer : vérifiez son nom juste avant l’entretien, c’est une question fréquente."],
+
+["D","À quoi sert le droit de grève ?","À défendre des revendications professionnelles en arrêtant le travail","À ne plus jamais travailler","À bloquer les élections","À punir son employeur","Droit garanti par le préambule de 1946. Certains services publics doivent assurer un service minimum."],
+["D","Au nom de quoi l’État peut-il limiter certains droits ?","De l’ordre public et du respect des droits des autres","De la religion majoritaire","De l’intérêt d’un parti","De l’humeur du préfet","Exemple : une manifestation peut être interdite si elle menace gravement la sécurité."],
+["D","Quelle phrase figure dans la Déclaration des droits de l’homme et du citoyen de 1789 ?","« Les hommes naissent et demeurent libres et égaux en droits »","« L’État, c’est moi »","« Travail, Famille, Patrie »","« Je pense, donc je suis »","Article 1er de la Déclaration, adoptée le 26 août 1789."],
+["D","« La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui » (article 4 de 1789). Cela signifie…","que ma liberté s’arrête là où commence celle des autres","que je peux tout faire","que la liberté est interdite","que seuls les riches sont libres","C’est la limite de toute liberté."],
+["D","Que dit l’article 1er de la Constitution ?","La France est une République indivisible, laïque, démocratique et sociale","La France est une monarchie","Le français est facultatif","Paris est la capitale de l’Europe","Il affirme aussi l’égalité devant la loi et l’égal accès des femmes et des hommes aux responsabilités."],
+["D","Que garantit la liberté de la presse ?","Les journalistes informent librement, sans censure, dans le respect de la loi","Le gouvernement contrôle les journaux","On ne peut critiquer personne","Les journaux sont gratuits","Loi du 29 juillet 1881."],
+["D","Que permet la liberté de circulation ?","Se déplacer librement en France et en sortir","Rouler sans permis","Entrer chez n’importe qui","Ne pas payer les transports","Elle peut être limitée par la loi (décision de justice, crise sanitaire…)."],
+["D","Que signifie être citoyen d’un État ?","Avoir la nationalité de cet État, avec des droits (comme voter) et des devoirs","Habiter dans une ville","Payer un loyer","Avoir un visa touristique","Le citoyen participe à la vie publique."],
+["D","Que sont les droits fondamentaux ?","Des droits essentiels garantis à toute personne : vie, dignité, libertés","Des droits réservés aux élus","Des droits payants","Des règles religieuses","Ils sont protégés par la Constitution et les traités européens."],
+["D","Quel principe protège contre une arrestation arbitraire ?","La sûreté : nul ne peut être arrêté hors des cas prévus par la loi","Le droit de grève","La liberté d’association","Le droit de vote","Article 7 de la Déclaration de 1789. S’y ajoute la présomption d’innocence (article 9)."],
+["D","Quel est le texte fondateur des droits et devoirs du citoyen ?","La Déclaration des droits de l’homme et du citoyen de 1789","Le Code de la route","Le traité de Rome","Le règlement d’une entreprise","Elle a valeur constitutionnelle."],
+["D","Quelle situation est une atteinte à la dignité humaine ?","Faire travailler quelqu’un sans salaire en confisquant ses papiers","Payer ses impôts","Voter blanc","Faire grève","C’est de la traite des êtres humains ou du travail forcé, très sévèrement punis."],
+["D","Qu’est-ce que la liberté d’expression ?","Le droit d’exprimer ses opinions, dans les limites fixées par la loi","Le droit d’insulter qui on veut","L’obligation de donner son avis","Le droit de mentir sur autrui","On peut critiquer les idées, les religions et les gouvernants ; on ne peut pas injurier, diffamer ou appeler à la haine."],
+["D","Après une interpellation par la police, il est possible de…","demander un avocat et garder le silence","refuser de donner son identité sans conséquence","quitter le commissariat librement","choisir son policier","En garde à vue : droit à un avocat, à un médecin, à faire prévenir un proche, à garder le silence."],
+["D","Tous les citoyens français ont-ils une religion ?","Non, chacun est libre d’en avoir une ou non","Oui, obligatoirement","Oui, la religion catholique","Seulement les adultes","La République ne recense pas les religions."],
+["D","À quel âge est fixée la majorité numérique en France ?","15 ans","13 ans","18 ans","12 ans","Loi de 2023 : avant 15 ans, l’inscription sur un réseau social demande l’accord d’un parent."],
+["D","Dans lequel de ces endroits est-on autorisé à fumer ?","Chez soi","Dans un restaurant","Dans une gare couverte","Dans une école","Interdit dans les lieux publics fermés, les transports et les aires de jeux pour enfants."],
+["D","En France, conduire une moto sans permis est…","un délit","autorisé à la campagne","toléré le week-end","sans conséquence","Peines possibles : forte amende, prison, confiscation du véhicule."],
+["D","En quoi consiste le devoir de solidarité ?","Contribuer selon ses moyens et aider les personnes en difficulté","Donner son salaire à l’État","Aider seulement sa famille","Voter pour le même parti","Il passe par les impôts, les cotisations sociales, le bénévolat, l’assistance aux personnes."],
+["D","Est-il légal d’être marié à plusieurs personnes en même temps ?","Non, la polygamie est interdite","Oui, si sa religion l’autorise","Oui, avec l’accord du maire","Oui, si les épouses sont d’accord","La bigamie est un délit. Une situation de polygamie empêche d’obtenir la nationalité française."],
+["D","Est-il obligatoire de déclarer ses revenus chaque année ?","Oui","Non","Seulement tous les 5 ans","Seulement si on est propriétaire","La déclaration se fait au printemps, en ligne sur impots.gouv.fr."],
+["D","Est-il obligatoire de porter secours à une personne en danger ?","Oui, si on ne se met pas soi-même en danger","Non, jamais","Seulement pour les médecins","Seulement si on la connaît","La non-assistance à personne en danger est un délit. Au minimum : appeler le 15, le 18 ou le 112."],
+["D","Être juré d’assises est…","un devoir civique obligatoire","un métier","un loisir","réservé aux avocats","Les jurés sont tirés au sort parmi les électeurs de 23 ans et plus. Refuser sans motif grave est puni d’une amende."],
+["D","La vente d’alcool est interdite aux personnes de moins de…","18 ans","16 ans","21 ans","14 ans","Même règle pour le tabac."],
+["D","Le non-respect du Code de la route est…","une infraction sanctionnée (amende, retrait de points, voire prison)","sans conséquence","autorisé la nuit","jugé par le maire","Selon la gravité : contravention ou délit."],
+["D","Une personne est privée de ses droits civiques pendant 5 ans. Pendant ce temps…","elle ne peut ni voter ni être élue","elle doit quitter la France","elle ne paie plus d’impôts","elle ne peut plus travailler","C’est une peine complémentaire décidée par un juge."],
+["D","Pour obtenir une carte nationale d’identité, il faut…","être de nationalité française","être propriétaire","avoir un emploi","avoir plus de 25 ans","Une fois naturalisé, vous pourrez la demander en mairie."],
+["D","Pour quel motif peut-on limiter la liberté d’expression ?","L’incitation à la haine ou à la violence","La critique du gouvernement","La critique d’une religion","Un avis négatif sur un film","Sont aussi interdits : la diffamation, l’injure, l’apologie du terrorisme, la négation de la Shoah."],
+["D","Quel est l’âge de la majorité civile en France ?","18 ans","21 ans","16 ans","20 ans","Depuis 1974."],
+["D","Quel est l’un des devoirs principaux d’un citoyen français ?","Respecter les lois","Partager la religion de la majorité","Être membre d’un parti","Posséder un logement","Autres devoirs : payer ses impôts, être juré si on est tiré au sort, participer à la défense du pays."],
+["D","Quelle est l’infraction la plus grave ?","Le crime","Le délit","La contravention","L’avertissement","Contravention (ex. stationnement) < délit (ex. vol) < crime (ex. meurtre, jugé par la cour d’assises)."],
+["D","Qu’est-ce que la citoyenneté numérique ?","Utiliser internet de façon responsable, dans le respect de la loi et des autres","Voter sur les réseaux sociaux","Avoir beaucoup d’abonnés","Ne jamais utiliser internet","Pas de harcèlement, de fausses informations ou d’atteinte à la vie privée."],
+["D","Qui peut être appelé à faire partie d’un jury d’assises ?","Un citoyen français de 23 ans et plus, inscrit sur les listes électorales","Un étranger résidant en France","Un jeune de 16 ans","Uniquement un avocat","Il est tiré au sort."],
+["D","Qu’est-ce que le devoir de mémoire ?","Se souvenir des événements tragiques et de leurs victimes pour les transmettre","Apprendre ses leçons par cœur","Garder ses factures","Oublier le passé","Exemples : la Shoah, les guerres mondiales, l’esclavage."],
+["D","Qu’est-ce que la JDC ?","La Journée défense et citoyenneté, obligatoire pour les jeunes Français","Un jour férié","Un examen de conduite","Un impôt","Recensement à 16 ans, puis JDC avant 25 ans."],
+["D","Une femme mariée a-t-elle besoin de l’accord de son mari pour travailler ou ouvrir un compte en banque ?","Non, depuis 1965","Oui, toujours","Oui, si elle a des enfants","Seulement pour un compte en banque","Femmes et hommes ont exactement les mêmes droits."],
+
+["H","En quelle année a commencé la Révolution française ?","1789","1815","1848","1914","14 juillet 1789 : prise de la Bastille ; 26 août 1789 : Déclaration des droits de l’homme."],
+["H","Que signifie le 14 juillet pour les Français ?","La fête nationale, en souvenir de la prise de la Bastille","La fin de la guerre","La fête du Travail","La fête de l’Europe","Défilé militaire sur les Champs-Élysées et feux d’artifice."],
+["H","Quel roi de France a été guillotiné pendant la Révolution ?","Louis XVI","Louis XIV","Henri IV","François Ier","Exécuté en janvier 1793, après la proclamation de la Ire République (septembre 1792)."],
+["H","En quelle année Napoléon Ier est-il devenu empereur ?","1804","1789","1815","1870","Il est battu à Waterloo en 1815."],
+["H","Quel texte a été adopté sous Napoléon Ier ?","Le Code civil","La loi de 1905","La Constitution de 1958","La Déclaration de 1789","Le Code civil (1804) organise encore aujourd’hui le droit de la famille, des contrats, de la propriété."],
+["H","Dans quelle ville les rois de France étaient-ils couronnés ?","Reims","Paris","Versailles","Lyon","Dans la cathédrale de Reims."],
+["H","Depuis quand l’esclavage est-il définitivement aboli en France ?","1848","1789","1905","1945","Une première abolition en 1794 a été annulée par Napoléon en 1802."],
+["H","Qui a fait abolir l’esclavage en 1848 ?","Victor Schœlcher","Napoléon Ier","Louis XIV","Jules Ferry","Le 10 mai est la journée nationale des mémoires de la traite, de l’esclavage et de leurs abolitions."],
+["H","Quel philosophe des Lumières a dénoncé l’esclavage ?","Voltaire","Colbert","Richelieu","Louis XIV","Dans Candide (1759). Montesquieu et Condorcet l’ont aussi dénoncé."],
+["H","Quel était le principal port français de la traite négrière au XVIIIe siècle ?","Nantes","Strasbourg","Lyon","Lille","Bordeaux, La Rochelle et Le Havre y ont aussi participé."],
+["H","Qui a rendu l’école gratuite, laïque et obligatoire ?","Jules Ferry","Napoléon","Victor Hugo","Charles de Gaulle","Lois de 1881 (gratuité) et 1882 (laïcité et obligation)."],
+["H","Quel était l’objectif des lois scolaires de la IIIe République ?","Instruire tous les enfants et former des citoyens","Former uniquement des soldats","Supprimer l’école","Réserver l’école aux garçons","L’école publique devient gratuite, laïque et obligatoire, pour les filles comme pour les garçons."],
+["H","Depuis quelle année l’école publique est-elle gratuite ?","1881","1789","1945","1968","Loi Jules Ferry du 16 juin 1881."],
+["H","Quand a eu lieu la Première Guerre mondiale ?","De 1914 à 1918","De 1939 à 1945","De 1870 à 1871","De 1954 à 1962","Le 11 novembre commémore l’armistice de 1918 et tous les morts pour la France."],
+["H","Le 11 novembre est un jour férié. Que commémore-t-il ?","L’armistice de 1918, fin de la Première Guerre mondiale","La victoire de 1945","La prise de la Bastille","L’abolition de l’esclavage","Souvent demandé en entretien. Astuce : 11/11 → 1918."],
+["H","Quand a eu lieu la Seconde Guerre mondiale ?","De 1939 à 1945","De 1914 à 1918","De 1945 à 1950","De 1930 à 1935","La France est occupée par l’Allemagne nazie de 1940 à 1944."],
+["H","Que célèbre-t-on le 8 mai ?","La victoire des Alliés en 1945","L’armistice de 1918","La fête du Travail","La fête de l’Europe","Fin de la Seconde Guerre mondiale en Europe."],
+["H","De quand date l’appel à la résistance du général de Gaulle ?","Du 18 juin 1940","Du 6 juin 1944","Du 8 mai 1945","Du 14 juillet 1789","Lancé depuis Londres, à la radio de la BBC."],
+["H","Dans quelle région se trouvent les plages du Débarquement du 6 juin 1944 ?","En Normandie","En Bretagne","En Provence","En Alsace","Un second débarquement a eu lieu en Provence en août 1944."],
+["H","À quelle date Paris a-t-il été libéré ?","Le 25 août 1944","Le 8 mai 1945","Le 11 novembre 1918","Le 18 juin 1940","Par la 2e division blindée du général Leclerc et les résistants."],
+["H","Qu’est-ce que la Shoah ?","L’extermination d’environ six millions de Juifs par les nazis","Une fête religieuse","Une bataille de Napoléon","Un traité de paix","Environ 76 000 Juifs ont été déportés depuis la France."],
+["H","Qui était une figure de la Résistance française ?","Jean Moulin","Louis XIV","Napoléon III","Victor Hugo","Il a unifié les mouvements de Résistance. Il repose au Panthéon."],
+["H","En 1944, qu’est-ce qui a changé pour les femmes ?","Elles ont obtenu le droit de vote","Elles ont pu aller à l’école","Elles ont pu se marier","Elles ont pu travailler","Ordonnance du 21 avril 1944 ; premier vote en 1945."],
+["H","Quelle organisation a été créée en 1945 ?","L’Organisation des Nations unies (ONU)","L’Union européenne","L’euro","La FIFA","Pour maintenir la paix. La France est membre permanent du Conseil de sécurité."],
+["H","Pourquoi 1958 est-elle une année importante ?","Naissance de la Ve République et de sa Constitution","Fin de la Seconde Guerre mondiale","Création de l’euro","Début de la Révolution","Constitution du 4 octobre 1958, voulue par le général de Gaulle, toujours en vigueur."],
+["H","Depuis quand le président est-il élu au suffrage universel direct ?","Depuis 1962","Depuis 1789","Depuis 1958","Depuis 2002","Réforme adoptée par référendum en 1962 ; première élection en 1965."],
+["H","Sous quel président la peine de mort a-t-elle été abolie ?","François Mitterrand, en 1981","Charles de Gaulle, en 1958","Jacques Chirac, en 1995","Emmanuel Macron, en 2017","Loi portée par Robert Badinter, ministre de la Justice."],
+["H","Simone Veil est une figure importante. Elle a notamment…","fait voter la loi autorisant l’IVG en 1975","écrit la Marseillaise","fondé la Ve République","découvert la radioactivité","Rescapée d’Auschwitz, première présidente du Parlement européen élu (1979). Elle repose au Panthéon."],
+["H","Qui a été président de la Ve République ?","Jacques Chirac","Napoléon III","Jules Ferry","Victor Hugo","Dans l’ordre : de Gaulle, Pompidou, Giscard d’Estaing, Mitterrand, Chirac, Sarkozy, Hollande, Macron."],
+["H","Quelle a été la première étape de la construction européenne, en 1951 ?","La Communauté européenne du charbon et de l’acier (CECA)","La création de l’euro","Le traité de Maastricht","L’entrée de la Croatie","Proposée par Robert Schuman et Jean Monnet. Puis le traité de Rome (1957) crée la Communauté économique européenne."],
+["H","Lequel de ces pays est un fondateur de la construction européenne ?","L’Italie","L’Espagne","Le Royaume-Uni","La Pologne","Les six fondateurs : France, Allemagne (RFA), Italie, Belgique, Pays-Bas, Luxembourg."],
+["H","En quelle année les pièces et billets en euros sont-ils arrivés en France ?","2002","1992","1999","2010","L’euro est la monnaie officielle depuis 1999 pour les banques, et dans les porte-monnaie depuis le 1er janvier 2002."],
+["H","Quel pays a été une colonie française ?","L’Algérie","Le Brésil","L’Australie","Le Mexique","L’Algérie est devenue indépendante en 1962, après une guerre (1954-1962)."],
+["H","Quelle œuvre a été écrite par Victor Hugo ?","Les Misérables","Le Petit Prince","L’Étranger","Madame Bovary","Il a aussi écrit Notre-Dame de Paris. Il repose au Panthéon."],
+["H","Quel peintre est français ?","Claude Monet","Pablo Picasso","Vincent van Gogh","Léonard de Vinci","Picasso était espagnol, Van Gogh néerlandais, Léonard de Vinci italien, même s’ils ont vécu en France."],
+["H","Qui a peint « La Liberté guidant le peuple » ?","Eugène Delacroix","Claude Monet","Auguste Renoir","Paul Cézanne","Tableau de 1830, exposé au Louvre."],
+["H","Qui a peint les Nymphéas ?","Claude Monet","Paul Cézanne","Édouard Manet","Henri Matisse","Peintre impressionniste ; son jardin est à Giverny, en Normandie."],
+["H","Dans quel musée parisien est exposée la Joconde ?","Le Louvre","Le musée d’Orsay","Le Centre Pompidou","Le Grand Palais","Le Louvre est le musée le plus visité du monde."],
+["H","Quel château symbolise le pouvoir royal de Louis XIV ?","Le château de Versailles","Le château de Chambord","Le Mont-Saint-Michel","Le château de Chenonceau","Louis XIV, le « Roi-Soleil », y installe la cour en 1682."],
+["H","Où peut-on voir des peintures préhistoriques en France ?","Dans la grotte de Lascaux","À la tour Eiffel","Au château de Versailles","Au Panthéon","En Dordogne. Autre grotte célèbre : Chauvet, en Ardèche."],
+["H","Pendant quelles journées peut-on visiter gratuitement des lieux culturels ?","Les Journées européennes du patrimoine","Le jour de l’An","Le 1er avril","La fête des Mères","Chaque année, le troisième week-end de septembre."],
+["H","Que symbolise le 1er mai ?","La fête du Travail","La fête nationale","La victoire de 1945","La fête de la musique","Jour férié ; on offre traditionnellement du muguet."],
+["H","À quelle occasion a été construite la tour Eiffel ?","L’Exposition universelle de 1889","Le couronnement de Napoléon","La fin de la Première Guerre mondiale","Les Jeux olympiques de 1924","Elle célébrait le centenaire de la Révolution."],
+["H","Qui était Molière ?","Un auteur de théâtre du XVIIe siècle","Un roi de France","Un peintre","Un général","Auteur du Malade imaginaire, de Tartuffe, de L’Avare. On dit « la langue de Molière » pour le français."],
+["H","Qui était Charles Baudelaire ?","Un poète, auteur des Fleurs du mal","Un président","Un chimiste","Un navigateur","Poète du XIXe siècle."],
+["H","Qui était George Sand ?","Une romancière du XIXe siècle","Un général anglais","Un roi","Un peintre impressionniste","Aurore Dupin écrivait sous un nom d’homme ; femme libre et engagée."],
+["H","Qui était Simone de Beauvoir ?","Une philosophe et écrivaine féministe","Une reine de France","Une aviatrice","Une chanteuse","Auteure du Deuxième Sexe (1949)."],
+["H","Qui était Albert Camus ?","Un écrivain, prix Nobel de littérature en 1957","Un peintre","Un président","Un scientifique","Auteur de L’Étranger et de La Peste ; né en Algérie."],
+["H","Qui était Marguerite Yourcenar ?","La première femme élue à l’Académie française","La première femme ministre","Une reine","Une aviatrice","Élue en 1980 ; auteure des Mémoires d’Hadrien."],
+["H","Qui était Paul Cézanne ?","Un peintre, célèbre pour la montagne Sainte-Victoire","Un écrivain","Un chef cuisinier","Un explorateur","Peintre d’Aix-en-Provence."],
+["H","Qui était Auguste Rodin ?","Un sculpteur, auteur du Penseur","Un chanteur","Un roi","Un architecte","Son musée est à Paris."],
+["H","Qui était Auguste Renoir ?","Un peintre impressionniste","Un poète","Un homme politique","Un architecte","Auteur du Bal du moulin de la Galette."],
+["H","Qui était un célèbre compositeur français ?","Claude Debussy","Mozart","Beethoven","Verdi","Autres : Bizet (Carmen), Ravel (Boléro), Berlioz. Mozart était autrichien, Beethoven allemand, Verdi italien."],
+["H","Qui était Marie Curie ?","Une scientifique, deux fois prix Nobel","Une reine de France","Une chanteuse","Une romancière","Pionnière de la radioactivité ; première femme entrée au Panthéon pour ses propres mérites."],
+["H","Quel plat est une spécialité française ?","Le bœuf bourguignon","La paella","La pizza","Le goulash","Autres : pot-au-feu, blanquette, cassoulet, choucroute… Le repas gastronomique des Français est inscrit au patrimoine de l’UNESCO."],
+["H","Quel musée se trouve à Paris ?","Le musée d’Orsay","Le Prado","Le British Museum","Le musée des Offices","Orsay, installé dans une ancienne gare, présente l’impressionnisme."],
+["H","Quel monument se trouve sur une île, en Normandie ?","Le Mont-Saint-Michel","Le château de Versailles","Le Panthéon","L’Arc de triomphe","Inscrit au patrimoine mondial de l’UNESCO."],
+["H","Quelle mer sépare la France de l’Angleterre ?","La Manche","La mer Méditerranée","La mer Baltique","La mer Noire","Le tunnel sous la Manche relie les deux pays depuis 1994."],
+["H","Quelle chaîne de montagnes sépare la France de l’Espagne ?","Les Pyrénées","Les Alpes","Le Jura","Les Vosges","Les Alpes séparent la France de l’Italie et de la Suisse."],
+["H","Quelle chaîne de montagnes sépare la France de l’Italie ?","Les Alpes","Les Pyrénées","Le Massif central","Les Vosges","On y trouve le mont Blanc."],
+["H","Quelle est la plus haute montagne de France ?","Le mont Blanc","Le puy de Dôme","Le mont Ventoux","Le Canigou","Environ 4 806 mètres, dans les Alpes."],
+["H","Quel fleuve traverse Paris ?","La Seine","La Loire","Le Rhône","La Garonne","La Loire est le plus long fleuve de France. La Garonne traverse Toulouse et Bordeaux."],
+["H","Quelles mers et quels océans bordent la France métropolitaine ?","La Manche, la mer du Nord, l’océan Atlantique et la Méditerranée","Seulement l’océan Pacifique","La mer Baltique","La mer Rouge","Des façades maritimes au nord, à l’ouest et au sud."],
+["H","Combien y a-t-il de régions en France métropolitaine ?","13","22","18","101","18 régions en tout avec les 5 régions d’outre-mer (depuis 2016)."],
+["H","Quel est le 101e département français depuis 2011 ?","Mayotte","La Corse","La Réunion","La Guyane","Situé dans l’océan Indien."],
+["H","Quelle île fait partie des Antilles françaises ?","La Guadeloupe","La Réunion","La Corse","Tahiti","La Martinique aussi."],
+["H","Quelle île française se trouve dans l’océan Indien ?","La Réunion","La Martinique","La Guadeloupe","La Corse","Mayotte aussi."],
+["H","Quel département français a une frontière avec le Brésil ?","La Guyane","La Martinique","La Réunion","Mayotte","C’est la plus longue frontière terrestre de la France."],
+["H","D’où décolle la fusée Ariane ?","De Kourou, en Guyane","De Toulouse","De Paris","De Brest","Centre spatial guyanais. Toulouse est la capitale de l’aéronautique (Airbus)."],
+["H","Quelle île française se trouve à l’est de Madagascar, au sud-est de l’Afrique ?","La Réunion","La Corse","La Guadeloupe","Belle-Île","Département et région d’outre-mer."],
+["H","Qu’est-ce que la France d’outre-mer ?","Les territoires français situés hors d’Europe, comme la Guadeloupe ou la Polynésie","Les pays francophones","Les anciennes colonies indépendantes","Les îles bretonnes","Leurs habitants sont des citoyens français à part entière."],
+["H","Quelle est la population approximative de la France en 2025 ?","Près de 69 millions d’habitants","45 millions","95 millions","120 millions","Chiffre de l’INSEE pour la France entière (métropole et outre-mer)."],
+["H","Quel est le principal port maritime de France ?","Marseille","Lyon","Strasbourg","Lille","Le port de Marseille-Fos, sur la Méditerranée."],
+["H","Quel est le chef-lieu de la région Auvergne-Rhône-Alpes ?","Lyon","Grenoble","Clermont-Ferrand","Saint-Étienne","Retenez aussi : Bretagne → Rennes, Provence-Alpes-Côte d’Azur → Marseille, Nouvelle-Aquitaine → Bordeaux, Occitanie → Toulouse."],
+["H","Quel est le chef-lieu de la région Bretagne ?","Rennes","Brest","Nantes","Quimper","Nantes appartient à la région Pays de la Loire."],
+["H","Quel est le chef-lieu de la région Provence-Alpes-Côte d’Azur ?","Marseille","Nice","Toulon","Avignon","Marseille est la deuxième ville de France."],
+["H","Quel est le chef-lieu de la région Nouvelle-Aquitaine ?","Bordeaux","Limoges","Poitiers","La Rochelle","Plus grande région de France par sa superficie."],
+["H","Quelle ville fait partie des 10 plus grandes métropoles françaises ?","Bordeaux","Ajaccio","Brest","Annecy","Parmi les plus grandes : Paris, Lyon, Marseille, Toulouse, Lille, Bordeaux, Nice, Nantes, Strasbourg, Rennes."],
+["H","Quelle région est réputée pour ses stations de ski ?","Auvergne-Rhône-Alpes","Bretagne","Normandie","Hauts-de-France","Grâce aux Alpes (Savoie, Haute-Savoie, Isère)."],
+["H","Quelle grande île de la Méditerranée est française ?","La Corse","La Sardaigne","La Sicile","Malte","La Sardaigne et la Sicile sont italiennes ; Malte est un pays."],
+["H","Qu’est-ce que le Panthéon ?","Un monument où reposent de grandes personnalités de la Nation","Une église où l’on couronnait les rois","Le siège du Sénat","Un musée de peinture","On y trouve Victor Hugo, Jean Moulin, Marie Curie, Simone Veil, Joséphine Baker…"],
+["H","Qui était Rouget de Lisle ?","L’auteur de la Marseillaise","Un roi de France","Le fondateur de la Sécurité sociale","Un peintre","Officier, il l’écrit en 1792 à Strasbourg."],
+["H","Lequel de ces personnages est lié à la République française ?","Marianne","Le roi Arthur","Cendrillon","Jules César","Marianne incarne la République."],
+
+["V","Où faut-il déclarer la naissance d’un enfant ?","À la mairie du lieu de naissance","À la préfecture","À la CAF","Au commissariat","C’est souvent fait directement à la maternité, qui transmet à la mairie."],
+["V","Dans quel délai faut-il déclarer une naissance ?","Dans les 5 jours","Dans le mois","Dans l’année","Quand on veut","Passé ce délai, il faut passer par le tribunal."],
+["V","Quel mariage est reconnu par la loi ?","Le mariage civil, célébré à la mairie","Le mariage religieux seul","Le mariage coutumier seul","Une simple fête entre familles","Un mariage religieux ne peut avoir lieu qu’après le mariage civil. Depuis 2013, le mariage est ouvert aux couples de même sexe."],
+["V","Que peut faire un locataire sans l’autorisation du propriétaire ?","Repeindre les murs de son logement","Abattre un mur","Sous-louer l’appartement","Remplacer la chaudière","Les petits aménagements sont libres ; les transformations demandent l’accord écrit du propriétaire."],
+["V","Se garer sur une place réservée aux personnes handicapées sans carte est…","interdit et puni d’une amende","autorisé 5 minutes","autorisé la nuit","autorisé avec les warnings","Amende de 135 €, et la voiture peut être enlevée."],
+["V","Votre machine à laver achetée il y a un an tombe en panne. Vous pouvez…","demander au vendeur une réparation ou un remplacement gratuit","ne rien faire","seulement acheter une machine neuve","porter plainte à la police","C’est la garantie légale de conformité : 2 ans pour un produit neuf."],
+["V","Quel numéro permet d’appeler la police ?","Le 17","Le 15","Le 18","Le 115","15 = SAMU, 18 = pompiers, 112 = urgence européen, 114 = par SMS pour les personnes sourdes, 115 = sans-abri."],
+["V","Quel numéro permet d’appeler le SAMU ?","Le 15","Le 17","Le 18","Le 3919","Le 3919 est le numéro d’écoute pour les femmes victimes de violences."],
+["V","Quel numéro permet d’appeler les pompiers ?","Le 18","Le 15","Le 17","Le 119","Le 119 = enfance en danger."],
+["V","Où inscrire son enfant à l’école publique ?","À la mairie","À la préfecture","À la CAF","Au lieu de culte","La mairie délivre un certificat d’inscription, puis l’école admet l’enfant."],
+["V","En cas de divorce, qui exerce l’autorité parentale ?","Les deux parents, en principe","Le père uniquement","La mère uniquement","Les grands-parents","Le divorce sépare le couple, pas les parents de leurs enfants."],
+["V","Qui peut demander le divorce ?","L’un ou l’autre des époux, ou les deux ensemble","Seulement le mari","Seulement la femme","Seulement le maire","L’égalité femmes-hommes s’applique aussi au divorce."],
+["V","Quelle aide permet d’avoir un avocat quand on a peu de ressources ?","L’aide juridictionnelle","Le RSA","La prime d’activité","L’APL","L’État prend en charge tout ou partie des frais d’avocat."],
+["V","À qui demander le remboursement des frais de santé ?","À l’Assurance maladie (CPAM)","À la mairie","Aux impôts","À la préfecture","Le complément est versé par la mutuelle."],
+["V","À quoi sert la carte Vitale ?","À prouver ses droits à l’Assurance maladie pour être remboursé rapidement","À voyager gratuitement","À voter","À payer ses impôts","Elle existe aussi en application sur téléphone."],
+["V","À quoi sert une mutuelle santé ?","À compléter les remboursements de l’Assurance maladie","À remplacer le médecin","À payer le loyer","À rien","Les salariés du privé bénéficient d’une mutuelle d’entreprise."],
+["V","Qu’est-ce que le tiers payant ?","Ne pas avancer les frais chez le professionnel de santé","Payer trois fois plus","Payer pour quelqu’un d’autre","Une taxe sur les médicaments","La pharmacie est payée directement par l’Assurance maladie et la mutuelle."],
+["V","L’inscription à l’Assurance maladie est…","obligatoire","facultative","payante","réservée aux Français","Toute personne qui travaille ou réside en France de façon stable et régulière y a droit."],
+["V","Le principe de confidentialité en santé signifie que…","le médecin ne peut pas révéler vos informations sans votre accord","le médecin informe votre employeur","la famille a accès à tout","le dossier est public","C’est le secret médical."],
+["V","La contraception en France est…","libre, et gratuite jusqu’à 25 ans","interdite","réservée aux femmes mariées","soumise à l’accord du conjoint","Une mineure peut l’obtenir sans l’accord de ses parents."],
+["V","L’avortement (IVG) est-il possible en France ?","Oui, c’est une liberté garantie par la Constitution depuis 2024","Non, jamais","Seulement à l’étranger","Seulement avec l’accord du mari","Possible jusqu’à 14 semaines de grossesse. Première loi : loi Veil de 1975."],
+["V","Travailler sans être déclaré est…","illégal","conseillé","normal pour les petits travaux","obligatoire au début","C’est du travail dissimulé : le salarié perd ses droits (retraite, chômage, accident du travail)."],
+["V","Qu’est-ce que le SMIC ?","Le salaire minimum légal","Une aide au logement","Un impôt","Un syndicat","Salaire minimum interprofessionnel de croissance : un salarié ne peut pas être payé moins, sauf cas prévus (apprentis…)."],
+["V","Quelle est la première démarche pour chercher un emploi ?","S’inscrire à France Travail","Aller à la préfecture","Écrire au Président","Demander au maire","France Travail a remplacé Pôle emploi en 2024."],
+["V","Quelle est la durée légale du travail par semaine ?","35 heures","39 heures","40 heures","48 heures","Au-delà, ce sont des heures supplémentaires, mieux payées."],
+["V","Qui peut demander un congé parental d’éducation ?","Le père ou la mère","Seulement la mère","Seulement le père","Seulement les fonctionnaires","Il faut au moins un an d’ancienneté chez son employeur."],
+["V","Depuis juillet 2021, quelle est la durée du congé de paternité ?","25 jours, plus 3 jours de congé de naissance","3 jours","1 an","2 mois","Soit 28 jours au total, dont 7 obligatoires."],
+["V","Une personne étrangère en situation régulière peut-elle créer son entreprise ?","Oui","Non","Seulement après 10 ans","Seulement avec un associé français","Selon le titre de séjour, certaines démarches s’appliquent."],
+["V","Une femme peut-elle créer son entreprise ?","Oui, librement","Seulement avec l’accord de son mari","Non","Seulement si elle est célibataire","Égalité totale entre femmes et hommes."],
+["V","Quels textes fixent les règles au travail ?","Le Code du travail, les conventions collectives et le contrat de travail","Le Code de la route","Les textes religieux","Le règlement de la mairie","Le Code du travail protège les salariés : salaire, horaires, congés…"],
+["V","Quelles affaires traite le conseil de prud’hommes ?","Les litiges entre un salarié et son employeur","Les divorces","Les vols","Les impôts","Exemples : licenciement contesté, salaire non payé."],
+["V","Qui a le droit de se syndiquer ?","Tout salarié","Seulement les fonctionnaires","Seulement les Français","Seulement les cadres","La liberté syndicale est garantie par le préambule de 1946."],
+["V","Peut-on licencier une femme parce qu’elle est enceinte ?","Non, c’est interdit","Oui","Seulement dans les petites entreprises","Oui, si elle est en CDD","C’est une discrimination. Elle est protégée pendant la grossesse et le congé maternité."],
+["V","L’instruction des enfants est obligatoire…","de 3 à 16 ans","de 6 à 14 ans","de 5 à 18 ans","de 2 à 12 ans","Dès 3 ans depuis 2019. Puis une obligation de formation s’applique jusqu’à 18 ans."],
+["V","Comment s’appellent les établissements après l’école élémentaire ?","Le collège, puis le lycée","L’université","La maternelle","La crèche","Collège : de la 6e à la 3e (brevet). Lycée : de la seconde à la terminale (baccalauréat)."],
+["V","Qu’est-ce que l’autorité parentale ?","Les droits et devoirs des parents pour protéger l’enfant, sa santé, sa sécurité et son éducation","Le droit de choisir le mari de sa fille","Le droit de frapper son enfant","Un pouvoir réservé au père","Elle s’exerce par les deux parents, jusqu’à la majorité, dans l’intérêt de l’enfant."],
+["V","Est-il permis de punir physiquement ses enfants ?","Non, c’est interdit par la loi depuis 2019","Oui, une fessée est autorisée","Oui, si l’enfant désobéit","Oui, en privé","Loi contre les violences éducatives ordinaires (2019)."],
+["V","Quel motif d’absence est accepté par l’école ?","La maladie de l’enfant","Un départ en vacances anticipé","Une fête familiale en semaine","Le mauvais temps","Les absences doivent être justifiées ; des absences répétées sans motif sont signalées."],
+["V","En tant que parent d’élève, il est possible de…","rencontrer les enseignants et voter pour les représentants de parents","choisir les programmes scolaires","refuser certains cours pour des raisons religieuses","noter les professeurs","Les parents font partie de la communauté éducative."],
+["V","Quelle aide est prévue pour les enfants qui ne parlent pas français ?","Un dispositif d’accueil pour apprendre le français (UPE2A)","Ils ne vont pas à l’école","Ils vont obligatoirement dans une école étrangère","Rien","Ils sont scolarisés en classe ordinaire avec un soutien en français."],
+["V","Pour un enfant en situation de handicap, quelle proposition est vraie ?","Il a le droit d’être scolarisé, avec un accompagnement si besoin","Il ne peut pas aller à l’école","Il doit rester à la maison","Il doit payer l’école","Un AESH (accompagnant) peut l’aider en classe."]
+];
+
+/* Mises en situation (non publiées officiellement : rédigées pour l’entraînement) */
+const RAWS=[
+["P","Dans un hôpital public, une infirmière veut porter un signe religieux visible pendant son service. Est-ce possible ?","Non : agente du service public, elle doit respecter la neutralité","Oui, c’est sa liberté de conscience","Oui, si les patients sont d’accord","Oui, si son chef est d’accord","Les agents publics sont neutres ; les patients, eux, restent libres de porter un signe religieux."],
+["P","À la cantine d’une école publique, un parent exige un menu conforme à sa religion. Que dit la règle ?","La commune n’est pas obligée de proposer des menus religieux","L’école doit obéir","L’enfant doit être exclu de la cantine","Le parent peut cuisiner à la cantine","Beaucoup de cantines proposent un plat de substitution, mais ce n’est pas une obligation."],
+["P","Votre fils de 12 ans refuse d’aller au cours de natation pour des raisons religieuses. Que faites-vous ?","Je lui explique que ce cours est obligatoire et qu’il doit y aller","Je le garde à la maison","J’exige un cours séparé pour lui seul","Je change d’école","Les enseignements font partie du programme : on ne peut pas s’en dispenser pour un motif religieux."],
+["P","Un collègue refuse d’obéir à sa responsable parce que c’est une femme. Quelle est la bonne réaction ?","Ce comportement est contraire à l’égalité femmes-hommes et peut être sanctionné","C’est son droit","Il faut changer la responsable de poste","Ce n’est pas grave","L’égalité entre les femmes et les hommes s’applique aussi au travail."],
+["P","Vos voisins sont deux hommes mariés. Un autre voisin dit que c’est illégal. Que lui répondez-vous ?","C’est légal : le mariage est ouvert aux couples de même sexe depuis 2013","Il a raison","C’est autorisé seulement à Paris","Il faut prévenir la police","Loi du 17 mai 2013. Les discriminations liées à l’orientation sexuelle sont punies."],
+["P","Un journal publie une caricature qui se moque d’une religion. Que dit la loi ?","C’est autorisé : la critique des religions fait partie de la liberté d’expression","C’est interdit, c’est du blasphème","Le journal doit fermer","Seul le Président peut l’autoriser","Le blasphème n’est pas un délit en France. Insulter ou appeler à la haine contre des personnes à cause de leur religion, en revanche, est interdit. On peut ne pas aimer : on répond par des mots, jamais par la violence."],
+["P","Une famille veut marier sa fille de 17 ans contre son avis. Que dit la loi ?","C’est interdit : le mariage exige le libre consentement de deux époux majeurs","C’est permis si les parents sont d’accord","C’est permis avec un mariage religieux","C’est permis à l’étranger","Le mariage forcé est puni ; l’âge minimum pour se marier est 18 ans."],
+["P","Un recruteur vous dit : « Nous n’embauchons pas de personnes de votre origine. » Que pouvez-vous faire ?","Saisir le Défenseur des droits ou porter plainte : c’est une discrimination","Rien, c’est son droit","Changer de nom","Accepter sans rien dire","La discrimination à l’embauche est un délit (jusqu’à 3 ans de prison et 45 000 € d’amende)."],
+["P","À la mairie, un employé refuse de vous recevoir parce que vous portez un signe religieux. Est-ce normal ?","Non : les usagers peuvent porter un signe religieux","Oui, c’est la laïcité","Oui, si l’employé n’a pas la même religion","Oui, le lundi","La neutralité concerne les agents, pas les usagers."],
+["D","Vous recevez une contravention pour stationnement. Que devez-vous faire ?","La payer ou la contester dans les 45 jours","L’ignorer","La déchirer","Attendre une deuxième lettre","Passé le délai, l’amende est majorée."],
+["D","Vous êtes tiré au sort pour être juré d’assises, mais vous préférez travailler. Que faites-vous ?","J’y vais : c’est un devoir civique, et mon employeur doit me laisser partir","Je refuse sans conséquence","J’envoie un ami à ma place","J’exige d’être payé double","Refuser sans motif grave est puni d’une amende. Les jurés sont indemnisés."],
+["D","Vous voyez une personne inconsciente dans la rue. Que faites-vous ?","J’appelle les secours (15 ou 112) et j’aide si je peux le faire sans danger","Je passe mon chemin","Je la filme","J’attends que quelqu’un d’autre agisse","Ne rien faire peut être une non-assistance à personne en danger."],
+["D","Vous entendez chez votre voisin des cris et des coups contre sa femme. Que faites-vous ?","J’appelle le 17","Je ne m’en mêle pas, c’est leur vie privée","J’attends le lendemain pour en parler","Je publie un message sur les réseaux","Les violences conjugales sont un délit. Le 3919 écoute et oriente les victimes."],
+["D","Un employeur vous propose de travailler « au noir », payé en liquide sans fiche de paie. Que faites-vous ?","Je refuse : c’est du travail dissimulé, illégal","J’accepte, c’est plus simple","J’accepte si c’est bien payé","J’accepte seulement l’été","Sans déclaration : ni couverture en cas d’accident, ni retraite, ni chômage."],
+["D","Votre employeur vous paie en dessous du SMIC. Que pouvez-vous faire ?","Contacter l’inspection du travail ou saisir le conseil de prud’hommes","Rien","Arrêter de payer vos impôts","Prendre du matériel de l’entreprise","Le SMIC est une obligation légale."],
+["D","Quelqu’un publie un message raciste et haineux sur un réseau social. Que pouvez-vous faire ?","Le signaler sur la plateforme PHAROS ou porter plainte","Le partager","Répondre par des menaces","Rien, c’est la liberté d’expression","Provoquer à la haine raciale est un délit. PHAROS : internet-signalement.gouv.fr."],
+["D","Votre propriétaire entre dans votre logement en votre absence, sans votre accord. Est-ce permis ?","Non : le domicile du locataire est protégé","Oui, c’est son appartement","Oui, une fois par mois","Oui, s’il a les clés","La violation de domicile est punie, même quand elle est commise par le propriétaire."],
+["D","Pendant une élection, un candidat propose de l’argent en échange de votre vote. Que faites-vous ?","Je refuse et je signale : c’est une fraude électorale","J’accepte, c’est discret","Je négocie le prix","Je vote deux fois","Le vote est libre et secret ; acheter des voix est un délit."],
+["D","Votre épouse veut ouvrir un compte bancaire à son nom. Doit-elle avoir votre accord ?","Non, elle est libre de le faire","Oui, obligatoirement","Oui, si vous êtes mariés","Seulement si elle travaille","Depuis 1965, une femme mariée peut ouvrir un compte et travailler sans l’autorisation de son mari."],
+["D","Votre enfant de 14 ans veut s’inscrire seul sur un réseau social. Que dit la loi ?","Il lui faut l’accord d’un parent avant 15 ans","C’est libre à tout âge","C’est interdit avant 18 ans","Il faut l’accord du maire","C’est la majorité numérique, fixée à 15 ans."]
+];
+
+/* Questions d’entretien oral */
+const ORALQ=[
+{c:"parcours",q:"Présentez-vous, s’il vous plaît.",att:["Nom, âge, pays de naissance","Date d’arrivée en France et raison","Situation familiale et métier","Environ une minute, calmement"],ex:"Je m’appelle …, j’ai … ans. Je suis né à …, en/au … . Je suis arrivé en France en … pour … . Je suis marié, j’ai … enfants, qui sont scolarisés à … . Je travaille comme … depuis … .",av:"Réciter un texte trop long ou donner une date différente de celle du dossier."},
+{c:"parcours",q:"Depuis quand vivez-vous en France, et pourquoi êtes-vous venu ?",att:["Date précise, identique au dossier","La raison de la venue (travail, famille, études, protection)","Les grandes étapes : titres de séjour, installation"],ex:"Je suis arrivé en … , en … . Je suis venu pour … . J’ai d’abord eu un titre de séjour d’un an, puis une carte pluriannuelle et enfin une carte de résident. Aujourd’hui, toute ma vie est ici.",av:"Des dates floues ou contradictoires."},
+{c:"motivation",q:"Pourquoi voulez-vous devenir français ?",att:["Votre vie est en France : travail, famille, amis","Votre attachement aux valeurs : liberté, égalité, laïcité","L’envie de participer : voter, vous engager","Le sentiment d’être déjà français"],ex:"Je vis en France depuis … ans : ma vie, mon travail et mes enfants sont ici. Je partage les valeurs de la République, surtout l’égalité entre les femmes et les hommes et la liberté. Je veux aussi pouvoir voter et participer pleinement à la vie du pays. Au fond, je me sens déjà français ; la nationalité serait la reconnaissance de ce lien.",av:"« Pour le passeport », « pour voyager sans visa », « pour les aides », « pour ne plus renouveler mon titre de séjour »."},
+{c:"parcours",q:"Que faites-vous dans la vie ? Comment subvenez-vous à vos besoins ?",att:["Votre métier, votre employeur, depuis quand","Un revenu stable et déclaré","Vos projets professionnels"],ex:"Je travaille comme … chez … depuis … ans, en CDI. Avant, j’ai travaillé comme … . J’aimerais évoluer vers … .",av:"Minimiser ou cacher une période sans emploi : expliquez-la simplement."},
+{c:"parcours",q:"Parlez-moi de votre famille. Où vivent vos proches ?",att:["Conjoint, enfants, leurs âges","L’école ou le travail des enfants","Le fait que votre famille vit en France"],ex:"Je suis marié depuis … . Nous avons … enfants : … a … ans et va au collège, … est au lycée. Toute ma famille proche vit ici, à … .",av:"Des informations différentes de celles du dossier."},
+{c:"parcours",q:"Quelle langue parlez-vous à la maison ?",att:["Une réponse honnête","Montrer la place du français : enfants, télévision, voisins, travail"],ex:"Nous parlons … et le français. Avec mes enfants, nous parlons surtout français, et au travail je parle uniquement français.",av:"Dire que vous ne parlez jamais français en dehors du travail."},
+{c:"parcours",q:"Retournez-vous souvent dans votre pays d’origine ?",att:["Honnêteté : garder un lien avec sa famille est normal","Montrer que le centre de votre vie est en France"],ex:"J’y retourne environ une fois par an, pour voir ma mère. Mais ma vie, mon travail et ma maison sont ici, en France.",av:"Laisser entendre que vous comptez repartir vivre là-bas."},
+{c:"parcours",q:"Que faites-vous pendant votre temps libre ? Participez-vous à une association ?",att:["Activités concrètes","Liens avec des Français, vie de quartier","Bénévolat, sport, école des enfants"],ex:"Le week-end, je joue au football dans un club de ma ville. Je participe aussi à la fête de l’école de mes enfants et j’aide parfois une association du quartier.",av:"« Rien » : citez au moins une activité réelle."},
+{c:"parcours",q:"Qu’aimez-vous en France ? Un lieu, un plat, une personnalité ?",att:["Une réponse personnelle et concrète","Montrer votre curiosité pour la culture française"],ex:"J’aime beaucoup visiter les régions : je suis allé au Mont-Saint-Michel, c’était magnifique. En cuisine, j’adore le bœuf bourguignon. Et j’admire Simone Veil pour son courage.",av:"Une réponse vague comme « tout »."},
+{c:"civisme",q:"Avez-vous déjà eu des problèmes avec la justice ? Payez-vous vos impôts ?",att:["Honnêteté totale : le dossier a déjà été vérifié","Déclarer ses revenus chaque année est un devoir"],ex:"Non, je n’ai jamais eu de problème avec la justice. Je déclare mes revenus chaque année et je paie mes impôts.",av:"Mentir ou cacher une condamnation, même ancienne."},
+{c:"civisme",q:"Si vous devenez français, garderez-vous votre nationalité d’origine ?",att:["La France accepte la double nationalité (selon votre pays d’origine)","En France, vous serez considéré uniquement comme Français (Charte)"],ex:"La France autorise la double nationalité, donc je pense la garder si mon pays le permet. Mais je sais qu’en France, je serai uniquement français, avec tous les droits et les devoirs d’un citoyen.",av:"Laisser croire que l’autre nationalité passe avant."},
+{c:"valeurs",q:"Qu’est-ce que la laïcité, pour vous ?",att:["Définition : séparation des religions et de l’État (1905)","Neutralité de l’État, liberté de croire ou de ne pas croire","Votre avis personnel et un exemple"],ex:"La laïcité, c’est la séparation des religions et de l’État depuis la loi de 1905. L’État est neutre et protège la liberté de chacun de croire ou de ne pas croire. Pour moi, c’est ce qui permet de vivre ensemble : à l’école publique, mes enfants apprennent avec tout le monde, sans distinction. Ma religion relève de ma vie privée, et la loi de la République passe avant.",av:"« La laïcité, c’est contre les religions »."},
+{c:"valeurs",q:"Que pensez-vous de l’égalité entre les femmes et les hommes ?",att:["Une adhésion claire, sans « mais »","Exemples : travail, salaire, études, compte bancaire, divorce, choix du conjoint","Un exemple de votre vie"],ex:"C’est essentiel : les femmes et les hommes ont exactement les mêmes droits. À la maison, nous partageons les tâches, et je veux que ma fille fasse les études et le métier qu’elle choisira. Une femme n’a besoin de l’autorisation de personne pour travailler ou se marier.",av:"Hésiter ou nuancer (« oui, mais dans ma culture… »)."},
+{c:"valeurs",q:"Que feriez-vous si votre fille voulait épouser une personne d’une autre religion, ou sans religion ?",att:["C’est son choix : le mariage est libre et consenti","Liberté de conscience","Vous respectez sa décision"],ex:"C’est sa vie et son choix. En France, chacun choisit librement la personne qu’il épouse. Je lui donnerai peut-être mon avis, mais je respecterai sa décision.",av:"Toute idée d’interdire ou d’imposer."},
+{c:"valeurs",q:"Et si votre enfant vous annonçait qu’il est homosexuel ?",att:["Respect et acceptation","Le mariage est ouvert à tous les couples depuis 2013","L’homophobie est punie"],ex:"Je l’aimerais toujours autant et je le soutiendrais. En France, depuis 2013, deux personnes du même sexe peuvent se marier. Ce qui compte, c’est qu’il soit heureux.",av:"Un jugement négatif ou un silence gêné."},
+{c:"valeurs",q:"Que signifient pour vous « Liberté, Égalité, Fraternité » ?",att:["Chaque mot expliqué simplement","Un exemple concret pour chacun"],ex:"La liberté, c’est pouvoir penser, parler et croire librement, tant qu’on ne nuit pas aux autres. L’égalité, c’est les mêmes droits pour tous, femmes et hommes, quelle que soit l’origine. La fraternité, c’est la solidarité : par exemple la Sécurité sociale, qui soigne tout le monde.",av:"Réciter sans exemple."},
+{c:"civisme",q:"Quels sont les droits et les devoirs d’un citoyen français ?",att:["Droits : voter, être élu, accéder aux emplois publics, protection à l’étranger","Devoirs : respecter les lois, payer ses impôts, être juré, défendre le pays","Voter : devoir civique"],ex:"Le citoyen a le droit de voter et d’être élu, et il peut accéder à tous les emplois publics. Il a aussi des devoirs : respecter les lois, payer ses impôts, être juré s’il est tiré au sort et participer à la défense du pays. Pour moi, voter est aussi un devoir.",av:"Ne citer que les droits."},
+{c:"civisme",q:"Pourquoi est-il important de voter ?",att:["Choisir ses représentants","Un droit conquis (vote des femmes en 1944)","Un devoir civique"],ex:"Voter, c’est choisir ceux qui décident pour nous. C’est un droit que beaucoup n’ont pas dans le monde, et que les femmes françaises n’ont obtenu qu’en 1944. Dès que je serai français, j’irai voter à chaque élection.",av:"« Ça ne sert à rien »."},
+{c:"valeurs",q:"Que pensez-vous des caricatures qui se moquent des religions ?",att:["En France, la critique des religions est permise (le blasphème n’est pas un délit)","On peut être choqué et le dire, jamais par la violence","Limite : la haine contre les personnes est interdite"],ex:"En France, la liberté d’expression permet de critiquer les religions. On a le droit de ne pas aimer une caricature et de le dire, ou d’aller en justice si on pense que la loi est violée, mais jamais d’utiliser la violence.",av:"Justifier, même à moitié, une réaction violente."},
+{c:"valeurs",q:"Si une loi française était contraire à vos convictions religieuses, que feriez-vous ?",att:["La loi de la République passe avant","On peut la contester par des moyens légaux"],ex:"Je respecterais la loi. Mes convictions relèvent de ma vie privée. Si je ne suis pas d’accord, je peux m’exprimer, voter ou m’engager, mais toujours dans le respect de la loi.",av:"Placer une règle religieuse au-dessus de la loi."},
+{c:"connaissances",q:"Que commémorent le 14 juillet, le 11 novembre et le 8 mai ?",att:["14 juillet : fête nationale, prise de la Bastille (1789)","11 novembre : armistice de 1918","8 mai : victoire de 1945"],ex:"Le 14 juillet, c’est la fête nationale, en souvenir de la prise de la Bastille en 1789. Le 11 novembre, on commémore l’armistice de 1918, la fin de la Première Guerre mondiale. Le 8 mai, c’est la victoire de 1945.",av:"Confondre le 11 novembre et le 8 mai."},
+{c:"connaissances",q:"Qui sont le président de la République, le Premier ministre et le maire de votre commune ?",att:["Président : Emmanuel Macron","Premier ministre au 30 novembre 2026 : Sébastien Lecornu (à revérifier)","Le maire et le préfet de chez vous : notez-les dans « Mes repères »"],ex:"Le président de la République est Emmanuel Macron, et le Premier ministre est Sébastien Lecornu. Le maire de ma commune est … .",av:"Ne pas connaître son propre maire."},
+{c:"connaissances",q:"Pouvez-vous m’expliquer comment fonctionnent les institutions françaises ?",att:["Président élu pour 5 ans, il nomme le Premier ministre","Le gouvernement applique les lois","Le Parlement (Assemblée nationale et Sénat) vote les lois","Les juges sont indépendants"],ex:"Le président est élu par tous les Français pour cinq ans. Il nomme le Premier ministre, qui dirige le gouvernement. Les lois sont votées par le Parlement, c’est-à-dire l’Assemblée nationale et le Sénat. Et la justice est indépendante : c’est la séparation des pouvoirs.",av:"Dire que le Président vote les lois."},
+{c:"civisme",q:"Avez-vous lu la Charte des droits et devoirs du citoyen ? Qu’en retenez-vous ?",att:["Les principes et les symboles de la République","Les droits et devoirs du citoyen","En France, on ne peut plus se réclamer d’une autre nationalité"],ex:"Oui, je l’ai lue. Elle rappelle les valeurs de la République, comme la laïcité et l’égalité, ses symboles, et les droits et devoirs du citoyen. Elle dit aussi qu’une fois français, on ne peut plus se réclamer d’une autre nationalité en France.",av:"Dire que vous ne l’avez pas lue."},
+{c:"civisme",q:"Que feriez-vous si vous étiez témoin d’une discrimination ou d’une violence ?",att:["Agir sans se mettre en danger","Appeler le 17 ou le 112, porter secours","Signaler, témoigner, Défenseur des droits"],ex:"J’essaierais d’aider la personne sans me mettre en danger, j’appellerais le 17, et j’accepterais de témoigner. Pour une discrimination, on peut aussi saisir le Défenseur des droits.",av:"« Ce n’est pas mon problème »."}
+];
+
+/* Fiches de cours */
+const FICHES={
+P:{intro:"Le socle : ce que la France affirme être, et ce que vous signerez dans la Charte.",sec:[
+["La République en une phrase",["Article 1er de la Constitution : la France est une République indivisible, laïque, démocratique et sociale.","Elle assure l’égalité de tous devant la loi, sans distinction d’origine, de race ou de religion.","Article 2 : la langue de la République est le français."]],
+["Les symboles",["Devise : Liberté, Égalité, Fraternité.","Drapeau : bleu, blanc, rouge.","Hymne : la Marseillaise (Rouget de Lisle, 1792).","Fête nationale : le 14 juillet (prise de la Bastille en 1789, fête de la Fédération en 1790).","Marianne, coiffée du bonnet phrygien : dans les mairies, sur les timbres et les pièces.","Le coq gaulois est un emblème populaire et sportif, pas un symbole de la Constitution."]],
+["La devise expliquée",["Liberté : faire tout ce qui ne nuit pas à autrui (Déclaration de 1789, art. 4). Libertés d’expression, de conscience, d’association, de la presse…","Égalité : mêmes droits et mêmes devoirs pour tous, femmes et hommes.","Fraternité : la solidarité, visible dans la Sécurité sociale (1945), les aides, le bénévolat."]],
+["La laïcité",["Loi du 9 décembre 1905 : séparation des Églises et de l’État.","L’État garantit la liberté de croire ou de ne pas croire et le libre exercice des cultes ; il ne reconnaît, ne salarie ni ne subventionne aucun culte.","Les agents publics sont neutres ; les usagers sont libres, sauf les élèves de l’école publique (pas de signes ostensibles, loi de 2004).","Dissimuler son visage dans l’espace public est interdit (loi de 2010).","Exception : en Alsace-Moselle, le Concordat s’applique encore.","Journée de la laïcité : le 9 décembre."]],
+["Ce qui est interdit",["Les discriminations : origine, sexe, religion, handicap, orientation sexuelle…","Le racisme, l’antisémitisme et l’homophobie exprimés par des injures, des menaces ou des violences.","L’outrage au drapeau."]]],
+memo:"Retenez le trio : 1789 (Déclaration des droits), 1905 (laïcité), 1958 (Constitution actuelle)."},
+I:{intro:"Qui décide quoi, et comment on choisit ceux qui décident.",sec:[
+["Le président de la République",["Élu au suffrage universel direct pour 5 ans, deux mandats consécutifs au maximum.","Garant de la Constitution, chef des armées. Il nomme le Premier ministre, promulgue les lois, peut dissoudre l’Assemblée et organiser un référendum.","En cas de vacance, le président du Sénat assure l’intérim.","Président actuel : Emmanuel Macron (réélu en 2022 ; prochaine élection en 2027)."]],
+["Le gouvernement",["Le Premier ministre est nommé par le Président et dirige l’action du gouvernement.","Premier ministre au 30 novembre 2026 : Sébastien Lecornu. À revérifier juste avant l’entretien.","Le gouvernement est responsable devant l’Assemblée nationale (motion de censure)."]],
+["Le Parlement fait les lois",["Assemblée nationale : 577 députés élus au suffrage direct pour 5 ans (législatives).","Sénat : 348 sénateurs élus au suffrage indirect pour 6 ans, renouvelés par moitié tous les 3 ans.","Il vote les lois et le budget, et contrôle le gouvernement."]],
+["Les gardiens des règles",["Séparation des pouvoirs : législatif (Parlement), exécutif (Président, gouvernement), judiciaire (tribunaux).","Conseil constitutionnel : vérifie que les lois respectent la Constitution.","Défenseur des droits : aide gratuitement face aux administrations et aux discriminations.","État de droit : l’État lui-même doit respecter la loi."]],
+["Voter",["Conditions : nationalité française, 18 ans, inscription sur les listes, droits civiques.","Voter n’est pas obligatoire, mais c’est un devoir civique.","Les nouveaux Français sont en principe inscrits d’office : vérifiez sur service-public.fr.","Les citoyens européens votent aux municipales et aux européennes."]],
+["Le territoire",["Communes : maire et conseil municipal élus pour 6 ans ; écoles, état civil.","Départements (101) : collèges, aide sociale. L’État y est représenté par le préfet, nommé.","Régions (13 en métropole, 18 en tout) : lycées, transports régionaux.","Le maire est élu par le conseil municipal."]],
+["L’Union européenne",["27 États depuis le départ du Royaume-Uni (2020) ; dernier entré : la Croatie (2013).","Traité de Maastricht (1992) : naissance de l’UE et de la citoyenneté européenne.","Devise « Unie dans la diversité », hymne l’Ode à la joie (Beethoven), drapeau de 12 étoiles d’or sur fond bleu, fête le 9 mai.","Parlement à Strasbourg, Commission à Bruxelles, Banque centrale à Francfort."]]],
+memo:"Mandats : 5-5-6-6 → Président 5 ans, députés 5 ans, sénateurs 6 ans, maires 6 ans. Écoles : Commune-École, Département-Collège, Région-Lycée."},
+D:{intro:"Vos libertés, leurs limites, et ce que la Nation attend de vous.",sec:[
+["Les grands textes",["Déclaration des droits de l’homme et du citoyen (26 août 1789) : « Les hommes naissent et demeurent libres et égaux en droits ».","Préambule de 1946 : droits sociaux (grève, syndicat, santé, égalité femmes-hommes).","Constitution de 1958 et Charte de l’environnement (2004)."]],
+["Vos libertés",["Expression, presse, conscience et religion, réunion, association (loi de 1901), circulation.","Limites : ne pas nuire à autrui, respecter l’ordre public. Interdits : injure, diffamation, appel à la haine, apologie du terrorisme.","Sûreté : nul ne peut être arrêté arbitrairement ; présomption d’innocence.","En garde à vue : avocat, médecin, prévenir un proche, droit au silence."]],
+["Les droits du citoyen français",["Voter et être élu.","Accéder à tous les emplois publics.","Être protégé par la France à l’étranger."]],
+["Les devoirs",["Respecter les lois et les principes de la République.","Déclarer ses revenus et payer ses impôts.","Être juré d’assises si l’on est tiré au sort (23 ans et plus).","Participer à la défense du pays : recensement à 16 ans, JDC.","Porter secours à une personne en danger, sans se mettre en danger.","Voter : devoir civique, sans obligation légale."]],
+["Repères d’âge",["Majorité civile : 18 ans.","Majorité numérique : 15 ans.","Alcool et tabac interdits aux mineurs.","Juré d’assises : à partir de 23 ans."]],
+["Les infractions",["Contravention (stationnement) < délit (vol, conduite sans permis) < crime (meurtre, jugé par la cour d’assises).","Interdits : polygamie, mariage forcé, violences conjugales, châtiments corporels sur les enfants."]]],
+memo:"À l’examen civique, les 12 mises en situation portent sur ce thème et sur les valeurs. Elles ne sont pas publiées : entraînez-vous avec les situations de l’onglet Réviser."},
+H:{intro:"Les repères que tout Français partage : dates, lieux, grandes figures.",sec:[
+["La frise des dates clés",["1789 : Révolution ; prise de la Bastille (14 juillet) ; Déclaration des droits (26 août).","1792 : Ire République ; la Marseillaise. 1793 : exécution de Louis XVI.","1804 : Napoléon empereur ; Code civil.","1848 : abolition définitive de l’esclavage (Schœlcher) ; suffrage universel masculin.","1881-1882 : école gratuite, laïque et obligatoire (Jules Ferry).","1889 : tour Eiffel, pour l’Exposition universelle.","1905 : séparation des Églises et de l’État.","1914-1918 : Première Guerre mondiale ; armistice le 11 novembre 1918.","1939-1945 : Seconde Guerre mondiale ; appel du 18 juin 1940 ; Débarquement en Normandie le 6 juin 1944 ; libération de Paris le 25 août 1944 ; victoire le 8 mai 1945.","1944 : droit de vote des femmes. 1945 : Sécurité sociale, ONU.","1951 : CECA, début de la construction européenne. 1957 : traité de Rome.","1958 : Ve République. 1962 : Président élu au suffrage direct ; indépendance de l’Algérie.","1975 : loi Veil (IVG). 1981 : abolition de la peine de mort.","1992 : traité de Maastricht. 2002 : pièces et billets en euros.","2013 : mariage pour tous. 2024 : IVG inscrite dans la Constitution."]],
+["Les présidents de la Ve République",["De Gaulle, Pompidou, Giscard d’Estaing, Mitterrand, Chirac, Sarkozy, Hollande, Macron."]],
+["Géographie",["Population : près de 69 millions d’habitants (2025).","Montagnes : Alpes (mont Blanc, environ 4 806 m), Pyrénées, Massif central, Jura, Vosges.","Fleuves : Seine (Paris), Loire (le plus long), Rhône, Garonne (Toulouse, Bordeaux), Rhin.","Mers : Manche, mer du Nord, océan Atlantique, Méditerranée.","13 régions en métropole ; 101 départements.","Outre-mer : Guadeloupe et Martinique (Antilles), Guyane (frontière avec le Brésil, fusée Ariane à Kourou), La Réunion et Mayotte (océan Indien ; Mayotte est le 101e département depuis 2011), mais aussi la Polynésie, la Nouvelle-Calédonie…","Grandes villes : Paris, Marseille (1er port), Lyon, Toulouse, Nice, Nantes, Strasbourg, Montpellier, Bordeaux, Lille."]],
+["Culture et patrimoine",["Écrivains : Molière, Victor Hugo, Baudelaire, George Sand, Albert Camus, Simone de Beauvoir, Marguerite Yourcenar.","Peintres : Monet (Nymphéas), Renoir, Cézanne, Delacroix (La Liberté guidant le peuple). Sculpteur : Rodin.","Musique : Debussy, Ravel, Bizet, Berlioz. Sciences : Marie Curie, Louis Pasteur.","Monuments : tour Eiffel, Louvre (la Joconde), Versailles, Mont-Saint-Michel, Panthéon, grotte de Lascaux.","Journées européennes du patrimoine : 3e week-end de septembre."]],
+["Les jours fériés à connaître",["1er mai : fête du Travail.","8 mai : victoire de 1945.","14 juillet : fête nationale.","11 novembre : armistice de 1918."]]],
+memo:"C’est le thème le plus vaste de la liste officielle (environ un tiers des questions publiées). Révisez-le un peu chaque jour plutôt qu’en une seule fois."},
+V:{intro:"La vie de tous les jours : démarches, santé, travail, école.",sec:[
+["S’installer",["Naissance : déclaration à la mairie dans les 5 jours.","Mariage : seul le mariage civil en mairie est légal ; le mariage religieux vient après.","Locataire : petits aménagements libres ; gros travaux et sous-location avec l’accord du propriétaire.","Achat : garantie légale de 2 ans sur un produit neuf."]],
+["Les numéros d’urgence",["15 SAMU · 17 police · 18 pompiers · 112 européen.","114 par SMS (personnes sourdes) · 115 sans-abri · 119 enfance en danger · 3919 violences faites aux femmes."]],
+["Se soigner",["Inscription obligatoire à l’Assurance maladie (CPAM) ; carte Vitale.","Mutuelle : complète les remboursements. Tiers payant : pas d’avance de frais.","Secret médical. Contraception libre, gratuite jusqu’à 25 ans.","IVG : liberté garantie par la Constitution (2024), jusqu’à 14 semaines."]],
+["Travailler",["Durée légale : 35 heures par semaine. SMIC : salaire minimum.","Chercher un emploi : s’inscrire à France Travail.","Règles : Code du travail, conventions collectives, contrat. Litiges : conseil de prud’hommes.","Travail au noir interdit. Syndicat : droit de tout salarié.","Interdit de licencier une femme à cause de sa grossesse. Congé paternité : 25 jours + 3 jours de naissance."]],
+["École et famille",["Instruction obligatoire de 3 à 16 ans ; inscription à la mairie.","Maternelle → élémentaire → collège (6e-3e) → lycée.","Autorité parentale exercée par les deux parents, même après un divorce.","Châtiments corporels interdits (2019).","Aide juridictionnelle : avocat pris en charge pour les petits revenus."]]],
+memo:"Ces questions sont concrètes : reliez chaque réponse à votre vie (votre médecin, l’école de vos enfants, votre travail). C’est aussi ce qui rendra vos réponses naturelles à l’entretien."},
+E:{intro:"Comment se passe le rendez-vous en préfecture, et comment y répondre.",sec:[
+["Le déroulé",["Convocation en préfecture : venez à l’heure, avec les originaux demandés.","Vérification de l’identité et des pièces.","Reprise du dossier : arrivée en France, titres de séjour, travail, revenus, famille, logement. L’agent compare avec ce que vous avez déclaré.","Échange sur les droits, les devoirs et les valeurs : l’agent attend votre avis personnel, pas une définition apprise.","Signature de la Charte des droits et devoirs du citoyen français.","Durée : en général de 20 minutes à une heure. Pas de résultat sur place : l’agent rédige un compte rendu."]],
+["Ce que l’agent évalue",["Votre français oral (niveau B2) : comprendre une question du premier coup, répondre sans préparation pendant 30 à 60 secondes.","Votre adhésion sincère aux valeurs : laïcité, égalité femmes-hommes, libertés.","La cohérence entre vos réponses et votre dossier.","Votre insertion : travail, liens sociaux, vie locale."]],
+["La méthode I-R-E pour répondre",["Idée : répondez directement, en une phrase.","Raison : expliquez pourquoi (« parce que… »).","Exemple : donnez un exemple tiré de votre vie.","Visez 30 à 60 secondes : ni une phrase sèche, ni un discours de trois minutes."]],
+["Phrases utiles",["« Pardon, pouvez-vous répéter la question, s’il vous plaît ? »","« Si je comprends bien, vous me demandez… »","« Pour moi, c’est important parce que… »","« Je vais vous donner un exemple… »","« Je ne connais pas le mot exact, mais c’est… »"]],
+["La Charte que vous signerez",["Les principes : République indivisible, laïque, démocratique et sociale ; égalité devant la loi ; Déclaration de 1789.","Les symboles : drapeau, Marseillaise, devise, langue française.","Vos droits de citoyen (vote, emplois publics…) et vos devoirs (respect des lois, impôts, défense, juré…).","« En devenant Français, vous ne pourrez plus vous réclamer d’une autre nationalité sur le territoire français. »"]],
+["Les erreurs qui coûtent cher",["Réciter par cœur sans conviction.","Donner des dates ou des faits différents du dossier.","Répondre « pour le passeport » ou « pour les aides » à la question de la motivation.","Hésiter ou nuancer sur l’égalité femmes-hommes ou la laïcité.","Mentir : l’administration a déjà vérifié votre dossier.","Ne pas venir sans justification : la demande peut être classée sans suite."]]],
+memo:"Écrivez vos réponses personnelles dans Entretien → « Préparer mes réponses », puis entraînez-vous à voix haute avec le simulateur, chrono en marche."}
+};
+
+const STEPS=[
+["Niveau B2 de français","Un diplôme (DELF B2, DALF, diplôme français…), valable à vie, ou une attestation TCF ou TEF de moins de 2 ans."],
+["Examen civique","40 QCM en 45 minutes, 32 bonnes réponses exigées. À réussir avant le dépôt du dossier ; l’attestation n’expire pas."],
+["Dépôt du dossier","En ligne, avec toutes les pièces justificatives."],
+["Instruction et enquêtes","Vérifications administratives sur votre situation."],
+["Entretien d’assimilation","À l’oral en préfecture, suivi de la signature de la Charte. C’est l’objectif de cette application."],
+["Décision","Publication du décret au Journal officiel, puis cérémonie d’accueil dans la citoyenneté française."]
+];
+
+/* ================= OUTILS ================= */
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem("natfr_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("natfr_"+k,JSON.stringify(v))}catch(e){}}};
+const DAY=864e5,IV=[0,1,3,7,16,35];
+const QS=RAW.map((r,i)=>({id:r[0]+i,t:r[0],q:r[1],a:r[2],w:[r[3],r[4],r[5]],e:r[6]}));
+const SIT=RAWS.map((r,i)=>({id:"S"+i,t:r[0],q:r[1],a:r[2],w:[r[3],r[4],r[5]],e:r[6],sit:1}));
+const ALL=QS.concat(SIT);
+const ORAL=ORALQ.map((o,i)=>Object.assign({id:"O"+i},o));
+let L=store.get("L",{}),HIST=store.get("hist",[]),MY=store.get("my",{}),RATE=store.get("rate",{}),REP=store.get("rep",{}),SET=store.get("set",{listen:false});
+let TIMER=null,selT="all",oralCat="all";
+
+const box=id=>L[id]?L[id][0]:-1;
+function grade(id,ok){const b=box(id);const nb=ok?Math.min(5,Math.max(1,b+1)):0;L[id]=[nb,Date.now()+(ok?IV[nb]*DAY:6e5)];store.set("L",L)}
+const ofT=t=>ALL.filter(q=>q.t===t);
+const mastery=t=>{if(t==="E"){return ORAL.filter(o=>RATE[o.id]===1).length/ORAL.length}const l=ofT(t);return l.filter(q=>box(q.id)>=3).length/l.length};
+const dueList=()=>ALL.filter(q=>L[q.id]&&L[q.id][1]<=Date.now());
+function newList(n){const per=TK.map(t=>shuffle(ofT(t).filter(q=>!L[q.id])));const out=[];let k=0;while(out.length<n&&per.some(p=>p.length)){const p=per[k%per.length];if(p.length)out.push(p.shift());k++}return out}
+function addHist(m,t,s,n){HIST.unshift({d:Date.now(),m,t,s,n});HIST=HIST.slice(0,40);store.set("hist",HIST)}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=.92;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("fr"));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const canSpeak=(()=>{try{return "speechSynthesis" in window}catch(e){return false}})();
+function ring(p){const r=26,c=2*Math.PI*r;return `<svg viewBox="0 0 64 64" class="ring" aria-hidden="true"><circle cx="32" cy="32" r="${r}" class="rb"/><circle cx="32" cy="32" r="${r}" class="rf" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">${Math.round(p*100)}%</text></svg>`}
+const stopT=()=>{if(TIMER){clearInterval(TIMER);TIMER=null}try{speechSynthesis.cancel()}catch(e){}};
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const backBtn=(label,fn)=>`<button class="back" data-back="${fn}">← ${esc(label)}</button>`;
+
+/* ================= VUES ================= */
+function home(){
+  const due=dueList().length,nw=Math.min(8,ALL.filter(q=>!L[q.id]).length);
+  const n=Math.min(15,due)+nw;
+  app.innerHTML=`
+  <section class="hero"><p class="kick">Préparation à la nationalité française</p><h1>Votre séance du jour</h1>
+  <p>${due?`${Math.min(15,due)} carte${due>1?"s":""} à revoir`:"Aucune carte en retard"} · ${nw} nouvelle${nw>1?"s":""} · environ ${Math.max(3,Math.round(n*0.4))} minutes</p>
+  <button class="btn light" id="goDaily"${n?"":" disabled"}>${n?"Commencer la séance":"Tout est à jour, bravo"}</button></section>
+  <section><h2>Votre maîtrise par thème</h2><div class="rings">${TK.concat("E").map(t=>`<a class="rtile" href="#cours-${t.toLowerCase()}">${ring(mastery(t))}<span>${esc(TH[t].n)}</span></a>`).join("")}</div>
+  <p class="note" style="margin-top:8px">Une carte est « maîtrisée » quand vous l’avez réussie au moins trois fois de suite, à des jours différents.</p></section>
+  <section class="card"><h2>Votre parcours</h2><ol class="steps">${STEPS.map((s,i)=>`<li class="${i===4?"me":""}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join("")}</ol></section>
+  <section><h2>La méthode, en 4 temps</h2><div class="grid">
+   <a class="tile" href="#cours"><b>1. Comprendre</b><small>Lisez une fiche courte par thème.</small></a>
+   <a class="tile" href="#reviser"><b>2. Retenir</b><small>Cartes à répétition espacée : 10 minutes par jour valent mieux que 2 heures le dimanche.</small></a>
+   <a class="tile" href="#reviser"><b>3. Appliquer</b><small>QCM, mises en situation et examen blanc chronométré.</small></a>
+   <a class="tile" href="#entretien"><b>4. Parler</b><small>Simulateur d’entretien : répondez à voix haute, en 30 à 60 secondes.</small></a>
+  </div></section>
+  <p class="note">Application de préparation non officielle. Sources : formation-civique.interieur.gouv.fr (liste officielle des questions de connaissance), service-public.fr, Livret du citoyen et Charte des droits et devoirs du citoyen français. Les mises en situation et les questions d’entretien sont des exemples d’entraînement.</p>`;
+  const b=document.getElementById("goDaily");if(b&&n)b.onclick=()=>flash(shuffle(dueList()).slice(0,15).concat(newList(nw)),"Séance du jour");
+}
+
+function cours(){
+  app.innerHTML=`<section><h1>Cours</h1><p class="note" style="margin-top:6px">Une fiche par thème, à lire avant de vous entraîner.</p></section>
+  <section class="grid">${TK.concat("E").map(t=>{const m=mastery(t);return `<a class="tile" href="#cours-${t.toLowerCase()}"><b>${esc(TH[t].n)}</b><small>${esc(TH[t].s)}</small><div class="bar"><i style="width:${Math.round(m*100)}%"></i></div></a>`}).join("")}</section>`;
+}
+
+function fiche(t){
+  const f=FICHES[t];if(!f){cours();return}
+  const nq=t==="E"?ORAL.length:ofT(t).length;
+  app.innerHTML=`${backBtn("Tous les cours","cours")}
+  <section class="card fiche"><p class="tag">${t==="E"?"Entretien":"Thème"}</p><h1 style="margin-top:8px">${esc(TH[t].n)}</h1><p style="margin-top:8px">${esc(f.intro)}</p>
+  ${f.sec.map(s=>`<h3>${esc(s[0])}</h3><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
+  <div class="memo"><b>À retenir</b><br>${esc(f.memo)}</div></section>
+  <section class="row">${t==="E"?`<a class="btn" href="#entretien">Aller au simulateur</a>`:`<button class="btn" id="fc">Cartes du thème (${nq})</button><button class="btn ghost" id="qz">QCM de 10 questions</button>`}</section>`;
+  if(t!=="E"){document.getElementById("fc").onclick=()=>flash(sortForStudy(ofT(t)),TH[t].n);document.getElementById("qz").onclick=()=>quiz(shuffle(ofT(t)).slice(0,10),{title:TH[t].n})}
+}
+const sortForStudy=l=>shuffle(l).sort((a,b)=>box(a.id)-box(b.id));
+
+function reviser(){
+  const due=dueList().length,wrong=ALL.filter(q=>box(q.id)===0);
+  const pool=()=>selT==="all"?ALL:ofT(selT);
+  app.innerHTML=`<section><h1>Réviser</h1><p class="note" style="margin-top:6px">${ALL.length} questions : ${QS.length} questions de connaissance tirées de la liste officielle, et ${SIT.length} mises en situation d’entraînement.</p></section>
+  <section class="card"><h2>Choisir un thème</h2><div class="chips" role="group" aria-label="Thème">
+  <button class="chip ${selT==="all"?"on":""}" data-t="all">Tous</button>${TK.map(t=>`<button class="chip ${selT===t?"on":""}" data-t="${t}">${esc(TH[t].n)}</button>`).join("")}</div>
+  <div class="grid" style="margin-top:6px">
+   <button class="tile" id="r-fc"><b>Cartes mémoire</b><small>Question, réponse, puis vous évaluez si vous saviez. ${pool().length} cartes.</small></button>
+   <button class="tile" id="r-qz"><b>QCM de 10 questions</b><small>Correction et explication après chaque réponse.</small></button>
+  </div></section>
+  <section class="grid">
+   <button class="tile" id="r-day"><b>Séance du jour</b><small>${due} carte${due>1?"s":""} à revoir aujourd’hui, plus des nouvelles.</small></button>
+   <button class="tile" id="r-sit"><b>Mises en situation</b><small>Des cas concrets de la vie quotidienne, comme les 12 questions non publiées de l’examen.</small></button>
+   <button class="tile" id="r-err"${wrong.length?"":" disabled"}><b>Mes erreurs</b><small>${wrong.length?`${wrong.length} question${wrong.length>1?"s":""} à retravailler.`:"Aucune erreur enregistrée pour l’instant."}</small></button>
+   <button class="tile" id="r-exam"><b>Examen blanc</b><small>40 questions, 45 minutes, 32 bonnes réponses pour réussir. Correction à la fin.</small></button>
+  </section>`;
+  app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{selT=c.dataset.t;reviser()});
+  document.getElementById("r-fc").onclick=()=>flash(sortForStudy(pool()).slice(0,20),selT==="all"?"Tous les thèmes":TH[selT].n);
+  document.getElementById("r-qz").onclick=()=>quiz(shuffle(pool()).slice(0,10),{title:selT==="all"?"QCM tous thèmes":TH[selT].n});
+  document.getElementById("r-day").onclick=()=>{const l=shuffle(dueList()).slice(0,15).concat(newList(8));l.length?flash(l,"Séance du jour"):reviser()};
+  document.getElementById("r-sit").onclick=()=>quiz(shuffle(SIT).slice(0,10),{title:"Mises en situation"});
+  document.getElementById("r-err").onclick=()=>{if(wrong.length)quiz(shuffle(wrong).slice(0,15),{title:"Mes erreurs"})};
+  document.getElementById("r-exam").onclick=startExam;
+}
+
+/* ---------- Cartes mémoire ---------- */
+function flash(list,title){
+  stopT();let i=0,ok=0;
+  const show=()=>{
+    if(i>=list.length){addHist("Cartes",title,ok,list.length);app.innerHTML=`<section class="card res"><h2>Séance terminée</h2><p class="big">${ok}/${list.length}</p><p>cartes sues du premier coup. Les autres reviendront plus tôt, c’est normal : c’est ainsi qu’on retient.</p><div class="row" style="justify-content:center;margin-top:12px"><a class="btn" href="#reviser">Retour</a><a class="btn ghost" href="#accueil">Accueil</a></div></section>`;return}
+    const q=list[i];
+    app.innerHTML=`${backBtn("Arrêter","reviser")}<div class="qhead"><span>${esc(title)}</span><span>${i+1} / ${list.length}</span></div><div class="prog"><i style="width:${i/list.length*100}%"></i></div>
+    <section class="card flash"><p><span class="tag ${q.sit?"s":""}">${q.sit?"Mise en situation":esc(TH[q.t].n)}</span></p><p class="qtext" style="margin-top:10px">${esc(q.q)}</p>
+    <div id="back" hidden><p class="ans">${esc(q.a)}</p><p class="note" style="font-size:16px">${esc(q.e)}</p></div>
+    <button class="btn wide" id="reveal">Voir la réponse</button>
+    <div class="grades" id="grades" hidden><button class="btn red" data-g="0">Je ne savais pas</button><button class="btn ghost" data-g="1">J’ai hésité</button><button class="btn" data-g="2">Je savais</button></div></section>
+    <p class="note">Essayez de répondre dans votre tête, ou mieux, à voix haute, avant de retourner la carte.</p>`;
+    document.getElementById("reveal").onclick=e=>{e.target.hidden=true;document.getElementById("back").hidden=false;document.getElementById("grades").hidden=false};
+    app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;
+      if(g===2){grade(q.id,true);ok++}else if(g===1){const bx=Math.max(1,box(q.id));L[q.id]=[bx,Date.now()+DAY];store.set("L",L)}else{grade(q.id,false)}
+      i++;show()});
+  };
+  show();
+}
+
+/* ---------- QCM ---------- */
+function quiz(list,o){
+  stopT();o=o||{};let i=0,score=0;const res=[];const exam=!!o.exam;
+  const end=exam?Date.now()+45*60000:0;
+  const finish=()=>{stopT();
+    if(exam){res.forEach(r=>grade(r.q.id,r.ok))}
+    addHist(exam?"Examen blanc":"QCM",o.title,score,list.length);
+    const pass=exam?score>=32:score/list.length>=.8;
+    const miss=res.filter(r=>!r.ok);
+    const per=exam?TK.map(t=>{const rr=res.filter(r=>r.q.t===t);return `<tr><td>${esc(TH[t].n)}</td><td class="n">${rr.filter(r=>r.ok).length} / ${rr.length}</td></tr>`}).join(""):"";
+    app.innerHTML=`<section class="card res"><h2>${esc(o.title||"Résultat")}</h2><p class="big ${pass?"pass":"fail"}">${score}/${list.length}</p>
+    <p>${exam?(pass?"Réussi : il fallait 32 bonnes réponses.":"Pas encore : il faut 32 bonnes réponses sur 40. Continuez, ça vient."):(pass?"Très bien, continuez comme ça.":"Revoyez la fiche du thème, puis refaites un QCM.")}</p></section>
+    ${exam?`<section class="card"><h2>Par thème</h2><table><tbody>${per}</tbody></table></section>`:""}
+    ${miss.length?`<section class="card"><h2>À revoir (${miss.length})</h2><ul class="mistakes">${miss.map(r=>`<li>${esc(r.q.q)}<small>${esc(r.q.a)}</small></li>`).join("")}</ul></section>`:""}
+    <section class="row"><button class="btn" id="again">Recommencer</button><a class="btn ghost" href="#reviser">Retour</a></section>`;
+    document.getElementById("again").onclick=()=>exam?startExam():quiz(shuffle(list),o);
+  };
+  const show=()=>{
+    if(i>=list.length){finish();return}
+    const q=list[i];const opts=shuffle([q.a].concat(q.w));
+    app.innerHTML=`${backBtn("Quitter","reviser")}<div class="qhead"><span>${esc(o.title||"")}</span><span>${exam?`<span class="timer" id="tm">45:00</span> · `:""}${i+1} / ${list.length}</span></div><div class="prog"><i style="width:${i/list.length*100}%"></i></div>
+    <section class="card"><p><span class="tag ${q.sit?"s":""}">${q.sit?"Mise en situation":esc(TH[q.t].n)}</span></p><p class="qtext" style="margin-top:10px">${esc(q.q)}</p>
+    <div class="opts">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x)}</button>`).join("")}</div><div id="fb"></div></section>`;
+    if(exam)tick();
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const pick=opts[+b.dataset.k],ok=pick===q.a;if(ok)score++;res.push({q,ok});
+      if(exam){i++;show();return}
+      grade(q.id,ok);
+      app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;const v=opts[+x.dataset.k];if(v===q.a)x.classList.add("good");else if(x===b)x.classList.add("bad")});
+      document.getElementById("fb").innerHTML=`<div class="expl ${ok?"good":"bad"}"><b>${ok?"Bonne réponse":"Réponse : "+esc(q.a)}</b>${esc(q.e)}</div><button class="btn wide" id="nx" style="margin-top:12px">${i+1<list.length?"Question suivante":"Voir le résultat"}</button>`;
+      const nx=document.getElementById("nx");nx.onclick=()=>{i++;show()};nx.focus();
+    });
+  };
+  const tick=()=>{const up=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));const el=document.getElementById("tm");if(el)el.textContent=fmt(s);if(s<=0){while(res.length<list.length){res.push({q:list[res.length],ok:false})}i=list.length;finish()}};if(!TIMER)TIMER=setInterval(up,1000);up()};
+  show();
+}
+function startExam(){
+  const pick=(l,n)=>shuffle(l).slice(0,n);
+  const kn=t=>QS.filter(q=>q.t===t),st=t=>SIT.filter(q=>q.t===t);
+  const list=[].concat(pick(kn("P"),5),pick(st("P"),6),pick(kn("I"),6),pick(kn("D"),5),pick(st("D"),6),pick(kn("H"),8),pick(kn("V"),4));
+  app.innerHTML=`${backBtn("Retour","reviser")}<section class="card"><h1>Examen blanc</h1><p style="margin-top:10px">Comme le vrai examen civique : 40 questions sur les 5 thèmes, dont 12 mises en situation, en 45 minutes au maximum.</p>
+  <table><tbody>${[["Principes et valeurs","11 (dont 6 situations)"],["Institutions","6"],["Droits et devoirs","11 (dont 6 situations)"],["Histoire, géo, culture","8"],["Vivre en France","4"]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("")}</tbody></table>
+  <p style="margin-top:12px">Pas de correction pendant l’épreuve. Il faut <b>32 bonnes réponses sur 40</b>.</p><button class="btn wide" id="go">Commencer</button></section>`;
+  document.getElementById("go").onclick=()=>quiz(list,{exam:true,title:"Examen blanc"});
+}
+
+/* ---------- Entretien ---------- */
+const CATS={parcours:"Mon parcours",motivation:"Motivation",valeurs:"Valeurs",civisme:"Droits et devoirs",connaissances:"Connaissances"};
+function entretien(){
+  const list=oralCat==="all"?ORAL:ORAL.filter(o=>o.c===oralCat);
+  app.innerHTML=`<section class="hero"><p class="kick">Simulateur d’entretien en préfecture</p><h1>Entraînez-vous à voix haute</h1>
+  <p>8 questions dans l’ordre d’un vrai entretien : parcours, motivation, valeurs, droits et connaissances. Pour chacune, répondez en 30 à 60 secondes, puis comparez avec ce qu’attend l’agent.</p>
+  ${canSpeak?`<label class="switch"><input type="checkbox" id="listen" ${SET.listen?"checked":""}> Mode écoute : la question est lue sans être affichée (comme en vrai)</label>`:""}
+  <button class="btn light" id="sim">Lancer une simulation</button></section>
+  <section class="card"><h2>Mes repères locaux</h2><p class="note">Souvent demandés en entretien. Enregistrés sur cet appareil seulement.</p>
+  ${[["maire","Le maire de ma commune"],["dep","Mon département et son numéro"],["prefet","Le préfet de mon département"],["region","Ma région et son chef-lieu"]].map(f=>`<label for="rp-${f[0]}">${f[1]}</label><input type="text" id="rp-${f[0]}" data-rep="${f[0]}" value="${esc(REP[f[0]]||"")}" autocomplete="off">`).join("")}
+  <p class="saved" id="repsaved"></p></section>
+  <section><h2>Préparer mes réponses</h2><p class="note">Ouvrez une question, lisez ce que l’agent attend, puis écrivez votre propre réponse avec vos vraies informations.</p>
+  <div class="chips" role="group" aria-label="Catégorie"><button class="chip ${oralCat==="all"?"on":""}" data-c="all">Toutes</button>${Object.keys(CATS).map(c=>`<button class="chip ${oralCat===c?"on":""}" data-c="${c}">${CATS[c]}</button>`).join("")}</div>
+  ${list.map(o=>`<details class="q"><summary><span>${esc(o.q)}${RATE[o.id]===1?' <span class="tag">À l’aise</span>':""}</span></summary><div class="in att">
+   <p class="tag">${CATS[o.c]}</p><p style="margin-top:8px"><b>Ce que l’agent attend</b></p><ul>${o.att.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+   <p><b>Exemple de réponse</b></p><p class="ex">${esc(o.ex)}</p><p class="avoid">À éviter : ${esc(o.av)}</p>
+   <label for="my-${o.id}">Ma réponse</label><textarea id="my-${o.id}" data-my="${o.id}" placeholder="Écrivez votre réponse avec vos propres mots…">${esc(MY[o.id]||"")}</textarea><p class="saved" data-sv="${o.id}"></p>
+   ${canSpeak?`<button class="btn ghost" data-say="${o.id}">Écouter la question</button>`:""}</div></details>`).join("")}</section>
+  <p class="note"><a href="#cours-e" style="color:var(--blue)">Lire la fiche « Entretien oral »</a> : déroulé, méthode I-R-E, phrases utiles, la Charte.</p>`;
+  document.getElementById("sim").onclick=simulate;
+  const ls=document.getElementById("listen");if(ls)ls.onchange=()=>{SET.listen=ls.checked;store.set("set",SET)};
+  app.querySelectorAll("[data-c]").forEach(c=>c.onclick=()=>{oralCat=c.dataset.c;entretien()});
+  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(ORAL.find(o=>o.id===b.dataset.say).q));
+  let tmo;
+  app.querySelectorAll("[data-my]").forEach(t=>t.oninput=()=>{MY[t.dataset.my]=t.value;clearTimeout(tmo);tmo=setTimeout(()=>{store.set("my",MY);const s=app.querySelector(`[data-sv="${t.dataset.my}"]`);if(s)s.textContent="Enregistré"},400)});
+  app.querySelectorAll("[data-rep]").forEach(t=>t.oninput=()=>{REP[t.dataset.rep]=t.value;clearTimeout(tmo);tmo=setTimeout(()=>{store.set("rep",REP);document.getElementById("repsaved").textContent="Enregistré"},400)});
+}
+function simulate(){
+  stopT();
+  const by=c=>shuffle(ORAL.filter(o=>o.c===c));
+  const first=ORAL[0],pars=by("parcours").filter(o=>o!==first);
+  const list=[first].concat(by("motivation").slice(0,1),pars.slice(0,2),by("valeurs").slice(0,2),by("civisme").slice(0,1),by("connaissances").slice(0,1));
+  let i=0;const rated=[];
+  const show=()=>{
+    stopT();
+    if(i>=list.length){
+      const ok=rated.filter(r=>r.v===1).length;addHist("Entretien","Simulation",ok,list.length);
+      app.innerHTML=`<section class="card res"><h2>Simulation terminée</h2><p class="big">${ok}/${list.length}</p><p>réponses où vous vous êtes senti à l’aise.</p></section>
+      ${rated.some(r=>r.v===0)?`<section class="card"><h2>À retravailler</h2><ul class="mistakes">${rated.filter(r=>r.v===0).map(r=>`<li>${esc(r.o.q)}</li>`).join("")}</ul><p class="note">Écrivez votre réponse dans « Préparer mes réponses », puis relancez une simulation demain.</p></section>`:""}
+      <section class="row"><button class="btn" id="again">Nouvelle simulation</button><a class="btn ghost" href="#entretien">Retour</a></section>`;
+      document.getElementById("again").onclick=simulate;return}
+    const o=list[i],hide=SET.listen&&canSpeak;
+    app.innerHTML=`${backBtn("Arrêter","entretien")}<div class="qhead"><span>Simulation d’entretien</span><span>${i+1} / ${list.length}</span></div><div class="prog"><i style="width:${i/list.length*100}%"></i></div>
+    <div class="bubble"><p class="who">L’agent de la préfecture</p><p class="say ${hide?"hidden-q":""}" id="say">${esc(o.q)}</p></div>
+    <div class="row">${canSpeak?`<button class="btn ghost" id="hear">Écouter la question</button>`:""}${hide?`<button class="btn ghost" id="showq">Afficher le texte</button>`:""}</div>
+    <section class="card" style="margin-top:14px;text-align:center"><p class="note">Répondez à voix haute. Objectif : 30 à 60 secondes.</p><p class="chrono" id="ch">0:00</p>
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="start">Je réponds</button><button class="btn ghost" id="done" hidden>J’ai fini</button></div></section>
+    <section class="card att" id="att" hidden><h3>Ce que l’agent attend</h3><ul>${o.att.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+    <p><b>Exemple</b></p><p class="ex">${esc(o.ex)}</p><p class="avoid">À éviter : ${esc(o.av)}</p>
+    ${MY[o.id]?`<p style="margin-top:10px"><b>Votre réponse préparée</b></p><p class="ex">${esc(MY[o.id])}</p>`:""}
+    <p style="margin-top:12px"><b>Comment vous êtes-vous senti ?</b></p><div class="grades" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn red" data-v="0">À retravailler</button><button class="btn" data-v="1">À l’aise</button></div></section>`;
+    const say=()=>speak(o.q);
+    const h=document.getElementById("hear");if(h)h.onclick=say;
+    const sq=document.getElementById("showq");if(sq)sq.onclick=()=>{document.getElementById("say").classList.remove("hidden-q");sq.remove()};
+    let t0=0;const ch=document.getElementById("ch");
+    document.getElementById("start").onclick=e=>{e.target.hidden=true;document.getElementById("done").hidden=false;t0=Date.now();
+      TIMER=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);ch.textContent=fmt(s);ch.className="chrono"+(s>=30&&s<=60?" okz":s>90?" long":"")},250)};
+    document.getElementById("done").onclick=e=>{stopT();e.target.hidden=true;reveal()};
+    const reveal=()=>{const a=document.getElementById("att");a.hidden=false;document.getElementById("say").classList.remove("hidden-q");a.scrollIntoView({behavior:"smooth",block:"start"})};
+    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=+b.dataset.v;RATE[o.id]=v;store.set("rate",RATE);rated.push({o,v});i++;show();window.scrollTo(0,0)});
+    if(canSpeak&&(SET.listen||i===0))setTimeout(say,250);
+  };
+  show();
+}
+
+/* ---------- Progrès ---------- */
+function progres(){
+  const exams=HIST.filter(h=>h.m==="Examen blanc");const best=exams.reduce((m,h)=>Math.max(m,h.s),0);
+  app.innerHTML=`<section><h1>Vos progrès</h1></section>
+  <section class="rings">${TK.concat("E").map(t=>`<a class="rtile" href="#cours-${t.toLowerCase()}">${ring(mastery(t))}<span>${esc(TH[t].n)}</span></a>`).join("")}</section>
+  <section class="card"><h2>Détail par thème</h2><table><thead><tr><th>Thème</th><th class="n">Vues</th><th class="n">Maîtrisées</th><th class="n">Total</th></tr></thead><tbody>
+  ${TK.map(t=>{const l=ofT(t);return `<tr><td>${esc(TH[t].n)}</td><td class="n">${l.filter(q=>L[q.id]).length}</td><td class="n">${l.filter(q=>box(q.id)>=3).length}</td><td class="n">${l.length}</td></tr>`}).join("")}
+  <tr><td>Entretien oral</td><td class="n">${ORAL.filter(o=>RATE[o.id]!==undefined).length}</td><td class="n">${ORAL.filter(o=>RATE[o.id]===1).length}</td><td class="n">${ORAL.length}</td></tr></tbody></table></section>
+  <section class="card"><h2>Examens blancs</h2>${exams.length?`<p>Meilleur score : <b class="${best>=32?"pass":"fail"}">${best}/40</b> (32 pour réussir)</p>`:`<p>Aucun examen blanc pour l’instant.</p>`}
+  ${HIST.length?`<h3 style="margin:14px 0 6px">Dernières activités</h3><table><tbody>${HIST.slice(0,10).map(h=>`<tr><td>${new Date(h.d).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</td><td>${esc(h.m)} · ${esc(h.t||"")}</td><td class="n">${h.s}/${h.n}</td></tr>`).join("")}</tbody></table>`:""}</section>
+  <section class="card"><h2>Sauvegarder mes données</h2>
+  <p class="note">Votre progression, vos réponses préparées et vos repères sont enregistrés uniquement sur ce téléphone. Faites une sauvegarde de temps en temps, ou pour passer sur un autre appareil.</p>
+  <div class="row"><button class="btn" id="bk-dl">Télécharger la sauvegarde</button><button class="btn ghost" id="bk-cp">Copier le code</button></div>
+  <label for="bk-file">Restaurer : choisir un fichier de sauvegarde</label><input type="file" id="bk-file" accept="application/json,.json">
+  <label for="bk-in">… ou coller le code de sauvegarde</label><textarea id="bk-in" placeholder="Collez ici le code copié"></textarea>
+  <button class="btn ghost" id="bk-rs" style="margin-top:8px">Restaurer</button><p class="saved" id="bk-msg"></p></section>
+  <section class="card"><h2>Recommencer à zéro</h2><p class="note">Efface la progression, l’historique, vos réponses préparées et vos repères sur cet appareil.</p><button class="btn ghost" id="rst">Tout effacer</button></section>`;
+  const msg=t=>{document.getElementById("bk-msg").textContent=t};
+  document.getElementById("bk-dl").onclick=()=>{try{const blob=new Blob([backupJSON()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="objectif-nationalite-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();msg("Sauvegarde téléchargée")}catch(e){msg("Téléchargement impossible ici : utilisez « Copier le code »")}};
+  document.getElementById("bk-cp").onclick=()=>{try{navigator.clipboard.writeText(backupJSON()).then(()=>msg("Code copié : collez-le dans une note ou un e-mail"),()=>msg("Copie refusée par le navigateur"))}catch(e){msg("Copie impossible ici")}};
+  document.getElementById("bk-file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{document.getElementById("bk-in").value=t;msg("Fichier chargé : appuyez sur Restaurer")})};
+  document.getElementById("bk-rs").onclick=()=>{const t=document.getElementById("bk-in").value.trim();if(!t){msg("Rien à restaurer");return}if(restoreJSON(t)){progres();document.getElementById("bk-msg").textContent="Données restaurées"}else msg("Code de sauvegarde invalide")};
+  const r=document.getElementById("rst");r.onclick=()=>{if(r.dataset.c){L={};HIST=[];MY={};RATE={};REP={};["L","hist","my","rate","rep"].forEach(k=>store.set(k,k==="hist"?[]:{}));progres()}else{r.dataset.c="1";r.textContent="Confirmer : tout effacer";r.classList.remove("ghost");r.classList.add("red")}};
+}
+
+/* ---------- Sauvegarde ---------- */
+function backupJSON(){return JSON.stringify({app:"objectif-nationalite",v:1,date:new Date().toISOString(),L,hist:HIST,my:MY,rate:RATE,rep:REP,set:SET})}
+function restoreJSON(t){
+  try{const d=JSON.parse(t);if(!d||d.app!=="objectif-nationalite")return false;
+    const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
+    L=obj(d.L);HIST=Array.isArray(d.hist)?d.hist.slice(0,40):[];MY=obj(d.my);RATE=obj(d.rate);REP=obj(d.rep);SET=Object.assign({listen:false},obj(d.set));
+    store.set("L",L);store.set("hist",HIST);store.set("my",MY);store.set("rate",RATE);store.set("rep",REP);store.set("set",SET);return true}catch(e){return false}
+}
+
+/* ================= ROUTAGE ================= */
+const R={accueil:home,cours,reviser,entretien,progres};
+function route(){
+  stopT();
+  const h=(location.hash||"#accueil").slice(1);
+  let tab=h;
+  if(h.indexOf("cours-")===0){fiche(h.slice(6).toUpperCase());tab="cours"}
+  else (R[h]||home)();
+  if(!R[tab])tab="accueil";
+  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.r===tab));
+  window.scrollTo(0,0);
+}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-back]");if(!b)return;const t=b.dataset.back;stopT();if(location.hash==="#"+t)route();else location.hash=t});
+window.addEventListener("hashchange",route);
+try{if(canSpeak)speechSynthesis.getVoices()}catch(e){}
+/* Hors ligne + stockage durable (uniquement quand l’app est hébergée sur son propre site) */
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+route();
+}
+</script>
+</body>
+</html>
